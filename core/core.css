@@ -626,8 +626,6 @@ body[data-theme=workshop] .pf-poster span{background:rgba(31,21,12,.82);border-c
 
 /* an opened section is as large as the space under the top line allows (the title plaque hangs 28px above the frame, so the frame starts 38px down) */
 @media (min-width:761px){
-  body[data-theme=workshop] .pf-over{padding:38px 16px 12px}
-  body[data-theme=workshop] .pf-frame{height:100%;width:min(100%,max(1120px,calc((100svh - var(--bar) - 50px) * 2.3)))}
 }
 
 /* pictures and GIFs: a 2 x 2 grid of big pictures (a lone third picture is centred at the same size; a row of vertical phone captures keeps its own columns) */
