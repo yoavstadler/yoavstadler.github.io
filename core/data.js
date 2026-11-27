@@ -154,7 +154,7 @@
     {id:'sheet',name:'Character Sheet',nohead:true,render:function(){
       /* left: who I am (portrait + stats); right: the introduction on top, abilities and equipment underneath - both columns end on the same line */
       return '<div class="pf-sheet2">'+
-      '<div class="pf-card pf-idc"><div class="pf-portrait">Y<img src="'+WEEBLY+'background-images/79829628.png" alt="Yoav Stadler" loading="lazy"></div>'+
+      '<div class="pf-card pf-idc"><div class="pf-portrait">Y<img src="assets/media/portrait.jpg" alt="Yoav Stadler" loading="lazy"></div>'+
       '<h3>Yoav Stadler</h3>'+
       '<dl class="pf-stats"><dt>Class</dt><dd>Game &middot; Systems Designer</dd><dt>Guild</dt><dd>Howest DAE - Independent Game Production (2025 - now)</dd><dt>Quests cleared</dt><dd>8 shipped mobile titles, 5 student games and jam entries</dd><dt>Former role</dt><dd>Product Manager &amp; Game Designer, AppCentral</dd></dl></div>'+
       '<div class="pf-card pf-introc"><h4>Introduction</h4><p class="lead">Hi, I\'m Yoav Stadler, a game designer who thinks in systems first.</p>'+
