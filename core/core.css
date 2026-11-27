@@ -795,3 +795,6 @@ body:has(.pf-over.open) .pf-hint{opacity:0}
   body[data-theme=workshop] .pf-tabs{margin-top:44px}
   body[data-theme=workshop] .pf-frame:not(:has(.pf-tabs)) .pf-body{padding-top:34px}
 }
+/* the new wave chart is landscape: show all of it in the tall slot, on the chart's own dark background */
+.pf-media.feature figure:nth-child(3) img{object-fit:contain;object-position:center}
+.pf-media.feature figure:nth-child(3) .pf-mf{background:#1b1c16}

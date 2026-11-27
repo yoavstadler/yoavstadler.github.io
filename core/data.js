@@ -64,7 +64,7 @@
     {id:'bigred',name:'Big Red, Little Red',tag:'Jam',render:function(){return project({
       badges:['Game jam - Mini Jame Gam #59','Trailer','Play in browser'],
       meta:[['Type','Game jam'],['Role','Systems Designer, Programmer & 3D Artist'],['Team','4'],['Engine','Unity'],['Duration','2 days']],
-      shots:media([['1OUhREg6VNhH-YxSNvaEImn_hG0-3emX6','Enemy waves ramping up'],['1G99_ngCOning-J6H5561b0wFGgvAKZ2x',"Player's upgrade pool"],['1jxdDPaQliZUuwLIDZW1k0y6ua3gUFzin','Wave difficulty curve','https://drive.google.com/file/d/17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy/view','Read the doc &rarr;']],'Big Red, Little Red','feature'),video:drv('1lifCCPKVOt1xbB1htQqCfGNk6IhvKIID','Big Red, Little Red trailer'),
+      shots:media([['1OUhREg6VNhH-YxSNvaEImn_hG0-3emX6','Enemy waves ramping up'],['1G99_ngCOning-J6H5561b0wFGgvAKZ2x',"Player's upgrade pool"],['assets/media/brlr-wave-chart.jpg','Wave difficulty curve','https://drive.google.com/file/d/17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy/view','Read the doc &rarr;']],'Big Red, Little Red','feature'),video:drv('1lifCCPKVOt1xbB1htQqCfGNk6IhvKIID','Big Red, Little Red trailer'),
       text:['A 2-player local co-op action game. Little Red shoots and throws grenades, Big Red dashes and pushes enemies (and Little Red) around, and together they hold off escalating enemy waves.'],
       did:['Designed the core systems','Balanced each player\'s upgrade pool','Designed, balanced and programmed the enemies and the wave-difficulty curve','Programmed Little Red end to end'],
       btns:[{t:'Play on itch.io &rarr;',u:'https://yoavstad.itch.io/big-red-little-red'},{t:'Read the Systems Design Log &rarr;',u:'#docs/log',g:1,go:1}]})}},
@@ -124,7 +124,7 @@
     {id:'log',name:'Wave Spawning Difficulty',tag:'Systems log',render:function(){
       var pid='17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy';
       return badges(['Game jam log - Big Red, Little Red'])+
-      '<div class="pf-logsplit"><div class="pf-logpic"><img src="'+IMG('1jxdDPaQliZUuwLIDZW1k0y6ua3gUFzin',1600)+'" alt="Wave difficulty curve chart - enemy load vs. felt difficulty across 9 waves" loading="lazy"></div><div>'+
+      '<div class="pf-logsplit"><div class="pf-logpic"><img src="'+'assets/media/brlr-wave-chart.jpg" alt="Wave difficulty chart - enemy load and enemy mix across 20 waves" loading="lazy"></div><div>'+
       '<p>An iteration log tracking a broken difficulty curve during the jam - early waves that punished new players and late waves that had gone slack, plus the real numbers behind fixing both.</p>'+
       '<ul class="pf-ul"><li>Moving from a linear difficulty ramp to a sine-based curve to give players breathing room after spikes</li><li>Retuning enemy-type introductions so new enemies teach their behavior before punishing mistakes</li><li>The actual tuning values: Big Red\'s dash duration, Little Red\'s grenade cooldown, and per-wave enemy counts</li><li>What playtesting revealed - including a compounding-upgrade problem that wasn\'t fully solved by the jam\'s end</li></ul>'+
       '<div class="pf-btns"><button class="pf-btn" data-embed="'+PREV(pid)+'">Read the full log here</button><a class="pf-btn ghost" href="'+PREV(pid)+'" target="_blank" rel="noopener">Open in new tab</a><a class="pf-quiet" href="'+DL(pid)+'">Download PDF</a><a class="pf-quiet" href="#games/bigred">See the game &rarr;</a></div></div></div><div data-slot></div>'}}
