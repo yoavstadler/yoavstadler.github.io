@@ -719,16 +719,13 @@ body[data-theme=workshop] .pf-foot:before{top:6px}
 @container (max-width:900px){.pf-story.two{grid-template-columns:minmax(0,1fr)}}
 
 /* 3D art: viewer on top (with the animation beside it at the same size when there is one), text underneath at the same width */
-.pf-mv{width:min(100%,calc((100svh - 400px) * 16 / 9));margin:8px auto 0}
+.pf-mv{width:min(100%,calc((100svh - 460px) * 16 / 9));margin:8px auto 0}
 .pf-mv .pf-3d,.pf-mv .pf-video{width:100%;max-height:none;margin:0}
-.pf-model.two .pf-mv{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .pf-mv figure{margin:0}
 .pf-mv figcaption{text-align:center;margin-top:10px;font:600 13px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
 .pf-video.played~.pf-vfall{display:block}
-.pf-mt{width:min(100%,calc((100svh - 400px) * 16 / 9));margin:28px auto 4px}
-.pf-model.two .pf-mt{width:100%;columns:2;column-gap:40px}
+.pf-mt{width:min(100%,calc((100svh - 460px) * 16 / 9));margin:28px auto 4px}
 .pf-mt p{max-width:none;margin:0 0 14px;line-height:1.65;break-inside:avoid}
-@container (max-width:900px){.pf-model.two .pf-mv{grid-template-columns:minmax(0,1fr)}.pf-model.two .pf-mt{columns:1}}
 
 /* Character Sheet: who I am on the left, introduction and skills on the right; both sides end on the same line */
 .pf-sheet2{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.7fr);grid-template-rows:1fr auto;gap:24px;max-width:1320px;margin:8px auto 0;align-items:stretch}
@@ -798,3 +795,45 @@ body:has(.pf-over.open) .pf-hint{opacity:0}
 /* the new wave chart is landscape: show all of it in the tall slot, on the chart's own dark background */
 .pf-media.feature figure:nth-child(3) img{object-fit:contain;object-position:center}
 .pf-media.feature figure:nth-child(3) .pf-mf{background:#1b1c16}
+
+/* ======================================================================
+   v58 - 3D art: the pictures and the animation rotate in one presentation on top, the 3D viewer sits underneath
+   ====================================================================== */
+.pf-mv{display:block;width:min(100%,calc((100svh - 460px) * 16 / 9));margin:8px auto 0}
+.pf-mv .pf-3d{width:100%;max-height:none;margin:0}
+.pf-mt,.pf-model .pf-mt{width:min(100%,calc((100svh - 460px) * 16 / 9));margin:26px auto 4px;columns:1}
+.pf-mt.cols{columns:2;column-gap:40px}
+@container (max-width:900px){.pf-mt.cols{columns:1}}
+.pf-show{margin:0}
+.pf-sstage{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#0e0f14}
+.pf-slide{position:absolute;inset:0;display:none;overflow:hidden;background:#0e0f14}
+.pf-slide.on,.pf-slide.out{display:block}
+.pf-slide.out{z-index:1}
+.pf-slide.on{z-index:2;animation:pfSlideIn .6s ease both}
+@keyframes pfSlideIn{from{opacity:0}to{opacity:1}}
+/* a picture that is not 16:9 sits whole in the middle, on a blurred copy of itself */
+.pf-slide:before{content:"";position:absolute;inset:-40px;background:var(--bg) center/cover no-repeat;filter:blur(28px) brightness(.5)}
+.pf-slide>img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.pf-vs:before{display:none}
+.pf-vs .pf-video{position:absolute;inset:0;aspect-ratio:auto;margin:0;border:0;border-radius:0}
+.pf-sa{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(15,15,20,.62);color:#fff;font:400 30px/1 var(--head);padding:0 0 4px;cursor:pointer;opacity:0;transition:opacity .2s,background .15s}
+.pf-sa.prev{left:12px}.pf-sa.next{right:12px}
+.pf-sstage:hover .pf-sa,.pf-sa:focus-visible{opacity:1}
+.pf-sa:hover{background:#d9372b}
+@media (hover:none){.pf-sa{opacity:.9}}
+.pf-thumbs{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.pf-st{position:relative;flex:0 1 128px;min-width:0;aspect-ratio:16/9;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#14161c;cursor:pointer;opacity:.62;transition:opacity .15s,border-color .15s}
+.pf-st:hover{opacity:.9}
+.pf-st.on{opacity:1;border-color:var(--acc)}
+.pf-st img{display:block;width:100%;height:100%;object-fit:cover}
+.pf-sp{position:absolute;left:50%;top:50%;width:0;height:0;margin:-8px 0 0 -5px;border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;filter:drop-shadow(0 0 3px rgba(0,0,0,.7))}
+.pf-lab{margin:28px 0 10px;text-align:center;font:600 13px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pf-sfall{display:none}
+.pf-show[data-cur="0"]:has(.pf-slide:nth-child(1) .pf-video.played) .pf-sfall[data-for="0"]{display:block;margin:10px 0 0;text-align:center}
+.pf-show[data-cur="1"]:has(.pf-slide:nth-child(2) .pf-video.played) .pf-sfall[data-for="1"]{display:block;margin:10px 0 0;text-align:center}
+.pf-show[data-cur="2"]:has(.pf-slide:nth-child(3) .pf-video.played) .pf-sfall[data-for="2"]{display:block;margin:10px 0 0;text-align:center}
+.pf-show[data-cur="3"]:has(.pf-slide:nth-child(4) .pf-video.played) .pf-sfall[data-for="3"]{display:block;margin:10px 0 0;text-align:center}
+.pf-show[data-cur="4"]:has(.pf-slide:nth-child(5) .pf-video.played) .pf-sfall[data-for="4"]{display:block;margin:10px 0 0;text-align:center}
+.pf-show[data-cur="5"]:has(.pf-slide:nth-child(6) .pf-video.played) .pf-sfall[data-for="5"]{display:block;margin:10px 0 0;text-align:center}
+.pf-show[data-cur="6"]:has(.pf-slide:nth-child(7) .pf-video.played) .pf-sfall[data-for="6"]{display:block;margin:10px 0 0;text-align:center}
+.pf-show[data-cur="7"]:has(.pf-slide:nth-child(8) .pf-video.played) .pf-sfall[data-for="7"]{display:block;margin:10px 0 0;text-align:center}
