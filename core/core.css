@@ -938,3 +938,23 @@ body[data-theme=workshop] .pf-gp.on{border-color:#2f7a62;color:#2a1a0e}
   .pf-jump .pf-gp{flex:none;padding:5px 12px;font-size:13px}
   body[data-theme=workshop] .pf-frame:not(:has(.pf-tabs)) .pf-jump{top:-34px;margin-top:-34px;padding-top:40px}
 }
+/* v73: hand-set spacing - fewer identical wide-tracked caps, looser/tighter by role like a printed book */
+.pf-body p,.pf-story p,.pf-mt p,.pf-life .pf-card p,.pf-sheet2 .pf-card p{line-height:1.52;word-spacing:-.02em;text-wrap:pretty}
+.pf-body .lead,.pf-sheet2 .pf-introc .lead{line-height:1.42;letter-spacing:-.005em}
+.pf-card p,.pf-cards .pf-gdd-txt p,.pf-note{line-height:1.44}
+body[data-theme=workshop] .pf-head h2{letter-spacing:.015em;word-spacing:.06em}
+.pf-body h3{letter-spacing:-.01em}
+.pf-body h4{letter-spacing:.07em;word-spacing:.12em;margin:20px 0 4px}
+.pf-head small{letter-spacing:.11em}
+.pf-itag{letter-spacing:.05em}
+.pf-sub{letter-spacing:.04em;word-spacing:.1em}
+.pf-meta dt,.pf-stats dt{letter-spacing:.035em}
+.pf-contact label,.pf-links .k{letter-spacing:.05em}
+.pf-shots figcaption,.pf-media figcaption,.pf-mv figcaption,.pf-lifep figcaption,.pf-lab{letter-spacing:.025em;word-spacing:.08em}
+.pf-ph strong{letter-spacing:.09em}
+.pf-video.ph span,.pf-lifep .pf-mf.ph span{letter-spacing:.06em}
+body[data-theme=workshop] .pf-badge{letter-spacing:.03em}
+body[data-theme=workshop] .pf-btn{letter-spacing:.02em}
+.pf-tab,.pf-tabs button small{letter-spacing:.02em}
+.pf-bar b{letter-spacing:.01em}
+.pf-bar b span{letter-spacing:.05em}
