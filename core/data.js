@@ -242,7 +242,7 @@
   window.PF_DATA={
     cv:CV,
     sections:{
-      games:{title:'Games',blurb:'Shipped mobile titles, student games and jam entries',items:games,carousel:true,   /* carousel: one game at a time inside a tab, with arrows and the game names (false = the games one after another) */
+      games:{title:'Games',blurb:'Shipped mobile titles, student games and jam entries',items:games,jump:true,   /* jump: the games one after another, with their names at the top to jump to each one. carousel:true instead = one game at a time with arrows */
         tabs:[{id:'jams',name:'Game Jams',ids:['bigred','clockout']},{id:'student',name:'Student Games',ids:['bumping','warped','worldly']},{id:'shipped',name:'Shipped Games',ids:['shipped']}]},
       docs:{title:'Documentation',blurb:'Fan GDDs and systems design logs',items:docs.slice(-1).concat(docs.slice(0,-1)),
         tabs:[{id:'logs',name:'Systems Logs',ids:['log']},{id:'fan',name:'Fan GDDs',cards:true,intro:fanNote,ids:['hollow','hades','bg3','ghost','ori','days']}]},

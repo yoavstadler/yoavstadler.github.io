@@ -199,8 +199,11 @@
         var cards=!!(tab&&tab.cards);
         /* carousel: the projects of a tab are shown one at a time, with arrows and their names above them */
         var car=!!(S.carousel&&!cards&&list.length>1),act=list[0].id;
+        /* jump: the projects stay one after another; a row of their names (stays at the top while scrolling) jumps to each one */
+        var jump=!!(S.jump&&!car&&!cards&&list.length>1);
         list.forEach(function(x){if(x.id===id)act=x.id});
         body.innerHTML=(tab&&tab.intro?tab.intro:'')+(cards?'<div class="pf-cards">':'')+
+          (jump?'<div class="pf-gnav pf-jump"><div class="pf-gpills">'+list.map(function(x){return '<button type="button" class="pf-gp" data-go="'+sec+'/'+x.id+'">'+esc(x.name)+'</button>'}).join('')+'</div></div>':'')+
           (car?'<div class="pf-gcar"><div class="pf-gnav"><button type="button" class="pf-ga prev" aria-label="Previous project">&lsaquo;</button><div class="pf-gpills">'+list.map(function(x){return '<button type="button" class="pf-gp" data-go="'+sec+'/'+x.id+'">'+esc(x.name)+'</button>'}).join('')+'</div><button type="button" class="pf-ga next" aria-label="Next project">&rsaquo;</button></div>':'')+
           list.map(function(x){
           var html=lazify(x.render()).replace(/<iframe(?![^>]*loading=)/g,'<iframe loading="lazy"');
@@ -212,8 +215,13 @@
       if(gc){var want=list.some(function(x){return x.id===id})?id:list[0].id;gameGo(gc,want);it={id:want}}
       eqItems(body);showInit(body);
       cur.item=it.id;
-      var t=(!gc&&id&&id!==key)?body.querySelector('[data-id="'+it.id+'"]'):null;
-      body.scrollTop=t?Math.max(0,t.getBoundingClientRect().top-body.getBoundingClientRect().top+body.scrollTop-4):0;
+      var t=(!gc&&id&&id!==key)?body.querySelector('[data-id="'+it.id+'"]'):null,jn=body.querySelector('.pf-jump');
+      body.scrollTop=t?Math.max(0,t.getBoundingClientRect().top-body.getBoundingClientRect().top+body.scrollTop-4-(jn?jn.offsetHeight:0)):0;
+      if(jn){var spy=function(){var top=body.getBoundingClientRect().top+jn.offsetHeight+40,on=null;
+          body.querySelectorAll('.pf-item').forEach(function(e){if(!on||e.getBoundingClientRect().top<=top)on=e.getAttribute('data-id')});
+          if(body.scrollTop+body.clientHeight>=body.scrollHeight-2){var l=body.querySelectorAll('.pf-item');on=l[l.length-1].getAttribute('data-id')}
+          jn.querySelectorAll('.pf-gp').forEach(function(b){var o=b.getAttribute('data-go').split('/')[1]===on;b.classList.toggle('on',o);b.setAttribute('aria-current',o?'true':'false')})};
+        body.onscroll=spy;spy()}else body.onscroll=null;
     }
     /* carousel: show one project, stop the players of the one that is hidden */
     function stopPlayers(el){el.querySelectorAll('video:not(.pf-loop)').forEach(function(v){v.pause()});el.querySelectorAll('iframe').forEach(function(f){
