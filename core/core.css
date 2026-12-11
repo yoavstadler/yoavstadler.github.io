@@ -971,3 +971,7 @@ body[data-theme=workshop] .pf-btn{letter-spacing:.02em}
 /* v75: Pirata One only on big titles and signs */
 .pf-head h2,body[data-theme=workshop] .pf-head h2,.pf-body h3,.hot .plq text,.hot.cut .wtag text,.pf-bar b,.pf-bar b a{font-family:var(--title);letter-spacing:.02em}
 .hot.cut .wtag text{font-style:normal}
+/* v77: more breathing room above and below the name-tab row */
+.pf-jump{padding:18px 24px 16px}
+@media (max-width:760px){.pf-jump{padding:14px 12px 12px}
+  body[data-theme=workshop] .pf-frame:not(:has(.pf-tabs)) .pf-jump{padding-top:46px}}
