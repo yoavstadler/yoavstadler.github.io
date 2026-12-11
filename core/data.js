@@ -77,7 +77,7 @@
       text:['A top-down stealth puzzle game. You\'re sneaking out of the office early using the one tool on your desk nobody suspects: an old rotary phone.','Dial a desk, make it ring, and watch coworkers walk over to answer it, clearing your path. Made with tijmenDC and bronzenkid.'],
       did:['Designed the desk-calling mechanic','Designed and balanced the Manager, who calls every 30 seconds to micromanage and comes for you if you don\'t answer','Designed the phone-hand, used to answer the Manager and hang up a wrong dial','Designed and balanced the level layout'],
       btns:[{t:'Play on itch.io &rarr;',u:'https://tijmendc.itch.io/clock-out'}]})}},
-    {id:'bumping',name:'Bumping Mayhem',tag:'School',render:function(){return project({
+    {id:'bumping',name:'Bumping Mayhem',tag:'University',render:function(){return project({
       badges:['Student game - Howest DAE','Trailer','Play in browser'],
       meta:[['Type','School project'],['School','Howest DAE'],['Role','Game Lead & Lead Designer'],['Team','3'],['Engine','Unity'],['Duration','2 months']],
       shots:media([['1kT9R-Nh_tJxOmiz1BHADCPT8s8LVQMSK','Power-up picks'],['1iL-bk2c6fMMnhC12fEN8hYpuj0qQKWLh','Wave start'],['assets/media/bumping-ramming.gif','Ramming enemies'],['1CcYqxa3JwhsoZTBzn2tJPdlfz091zp_m','Bubble shield']],'Bumping Mayhem'),video:mp4('assets/media/bumping-trailer.mp4','Bumping Mayhem trailer','assets/posters/bumping-mayhem.jpg'),
@@ -85,7 +85,7 @@
       callout:['Playtesting revealed a core feel problem: enemies clustering on the objective meant the player kept accidentally hitting it when trying to ram enemies, killing momentum and punishing aggression.','My solution was a one-way bubble shield. Enemies push against it from outside, but the player drives through freely. This separated the collision domains cleanly and made aggressive play feel satisfying rather than frustrating.'],
       did:['Designed the exponential power-up system','Tuned enemy waves on a sine-wave difficulty curve, alternating pressure with breathing room','Designed the one-way bubble shield around the objective'],
       btns:[{t:'Play on itch.io &rarr;',u:'https://morose-interactive.itch.io/bumping-mayham'}]})}},
-    {id:'warped',name:'Warped',tag:'School',render:function(){return project({
+    {id:'warped',name:'Warped',tag:'University',render:function(){return project({
       badges:['Student game - The Open University','Trailer'],
       meta:[['Type','School project'],['School','The Open University'],['Role','Game Lead & Lead Designer'],['Team','6'],['Engine','Unity'],['Duration','3 months']],
       shots:media([['1tHepYQ7QcCEzSu2EejyPYVNDJSto7iI0','Telekinesis'],['1cEQusbgiS5Lg6R9lB0ndDh1QL9ONgxGE','Gravity inversion'],['1U9EeL3zZRp1uopG0GofepLc-SvUgTCwP','Black hole'],['1G7Ajlwi3kFb2WezXwxX7S3E55BfUylum','Level layout: the space station']],'Warped'),video:yt('nLN4PbjdHUc','Warped trailer'),
@@ -93,7 +93,7 @@
       callout:['I designed gravity inversion as a puzzle tool rather than a combat ability.','Each level teaches the player a new spatial logic, so the level layouts were built around what the player can flip and move, not what they can shoot.'],
       did:['Owned the design of all core systems, mechanics and level layouts','Programmed the player\'s three powers: telekinesis, black hole and gravity inversion'],
       btns:[]})}},
-    {id:'worldly',name:'Worldly Adventures',tag:'School',render:function(){return project({
+    {id:'worldly',name:'Worldly Adventures',tag:'University',render:function(){return project({
       badges:['Student game - The Open University','Trailer'],
       meta:[['Type','School project'],['School','The Open University'],['Role','Game Designer & Level Designer'],['Team','5'],['Engine','Unity'],['Duration','3 months']],
       shots:media([['1QMJcCCjz9SZI57KtyAr8phkGfMpNgdM3','Levels across every world'],['1cIDk5IVo9ijNlP-lM60yEntrsGLFA4Kl','Maze level'],['assets/media/worldly-flyer.gif','Flyer mode'],['104POWJXZF0WBUqzLfCufXku3Ay_jyuf2','Characters x modes']],'Worldly Adventures','tall'),video:yt('E2PpPdDbcW8','Worldly Adventures trailer'),
