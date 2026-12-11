@@ -182,6 +182,7 @@
     /* projects in a tab that are already within about 12% of each other get the same minimum height (the tallest one), so the sections read as equal-sized blocks; re-measured when pictures load or the window changes */
     function eqItems(body){
       var its=body.querySelectorAll('.pf-item:not(.card)');if(its.length<2)return;
+      if(body.querySelector('.pf-model')){its.forEach(function(e){e.style.minHeight=''});return}   /* 3D models: no equal heights, so the space after every model is the same */
       its.forEach(function(e){e.style.minHeight=''});var m=0;
       var lo=1e9;its.forEach(function(e){m=Math.max(m,e.offsetHeight);lo=Math.min(lo,e.offsetHeight)});
       if((m-lo)/m<=0.12)its.forEach(function(e){e.style.minHeight=m+'px'});   /* only when they are already close: a big gap would just be empty space */
@@ -215,7 +216,7 @@
       body.scrollTop=t?Math.max(0,t.getBoundingClientRect().top-body.getBoundingClientRect().top+body.scrollTop-4):0;
     }
     /* carousel: show one project, stop the players of the one that is hidden */
-    function stopPlayers(el){el.querySelectorAll('iframe').forEach(function(f){
+    function stopPlayers(el){el.querySelectorAll('video:not(.pf-loop)').forEach(function(v){v.pause()});el.querySelectorAll('iframe').forEach(function(f){
       if(f.getAttribute('src')&&f.getAttribute('src')!=='about:blank'){f.setAttribute('data-real',f.getAttribute('src'));f.src='about:blank'}
       var v=f.closest('.pf-video');if(v){v.classList.remove('played');var ps=v.querySelector('.pf-poster');if(ps)ps.classList.remove('gone')}})}
     function gameGo(gc,id){
@@ -242,6 +243,8 @@
         f.setAttribute('data-real',f.getAttribute('src'));f.src='about:blank';v.classList.remove('played');
         var ps=v.querySelector('.pf-poster');if(ps)ps.classList.remove('gone')});
       nw.querySelectorAll('iframe[data-real]').forEach(function(f){f.src=f.getAttribute('data-real');f.removeAttribute('data-real')});
+      old.querySelectorAll('video:not(.pf-loop)').forEach(function(v){v.pause()});
+      nw.querySelectorAll('video.pf-loop').forEach(function(v){var q=v.play();if(q&&q.catch)q.catch(function(){})});
       old.classList.remove('on');old.classList.add('out');
       setTimeout(function(){old.classList.remove('out')},650);
       nw.classList.add('on');
@@ -308,6 +311,8 @@
         var done=function(){cp.textContent='Link copied';cp.classList.add('ok');setTimeout(function(){cp.textContent='Copy link';cp.classList.remove('ok')},1800)};
         if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)});else{prompt('Copy this link',u)}
         return}
+      var vp=e.target.closest('.pf-vplay');   /* our own videos: the big play button starts the video at once (one click), then the browser's controls take over */
+      if(vp){var vv=vp.parentNode.querySelector('video');vp.remove();vv.parentNode.classList.add('played');var pr=vv.play();if(pr&&pr.catch)pr.catch(function(){});return}
       var gp=e.target.closest('.pf-gp');
       if(gp){setHash(gp.getAttribute('data-go'));return}
       var ga=e.target.closest('.pf-ga');

@@ -29,6 +29,8 @@
   function yt(id,t){return '<div class="pf-video"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(t)+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'+vfall('https://www.youtube.com/watch?v='+id,'YouTube')}
   /* p = optional preview picture (a file of ours such as assets/posters/x.jpg, or a Drive picture id), used when Google's own frame from the video is black. Always a still picture, never a GIF. */
   function drv(id,t,p){return '<div class="pf-video"><iframe class="pf-drive"'+(p?' data-poster="'+p+'"':'')+' src="'+PREV(id)+'" title="'+esc(t)+'" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'+vfall('https://drive.google.com/file/d/'+id+'/view','Google Drive')}
+  /* a video file hosted on this site (assets/media/...): the browser's own player, so ONE click plays it; nothing downloads before that click except the poster */
+  function mp4(src,t,poster){return '<div class="pf-video pf-own"><video controls playsinline preload="none"'+(poster?' poster="'+poster+'"':'')+' title="'+esc(t)+'"><source src="'+src+'" type="video/mp4"></video><button type="button" class="pf-vplay" aria-label="Play '+esc(t)+'"><span><i></i>Play video</span></button></div>'}
   /* itch.io card built here (no iframe): itch.io's own embed widget answers "429 Too Many Requests" when a few of them load at once */
   var ITCH={5032761:'https://yoavstad.itch.io/big-red-little-red',5095025:'https://tijmendc.itch.io/clock-out',5128382:'https://morose-interactive.itch.io/bumping-mayham'};
   function itch(id,t){return '<a class="pf-itchcard" href="'+ITCH[id]+'" target="_blank" rel="noopener"><span class="pf-itchtxt"><strong>'+esc(t)+'</strong><small>Playable in your browser on itch.io</small></span><span class="pf-itchbtn">Play on itch.io</span></a>'}
@@ -64,7 +66,7 @@
     {id:'bigred',name:'Big Red, Little Red',tag:'Jam',render:function(){return project({
       badges:['Game jam - Mini Jame Gam #59','Trailer','Play in browser'],
       meta:[['Type','Game jam'],['Role','Systems Designer, Programmer & 3D Artist'],['Team','4'],['Engine','Unity'],['Duration','2 days']],
-      shots:media([['1OUhREg6VNhH-YxSNvaEImn_hG0-3emX6','Enemy waves ramping up'],['1G99_ngCOning-J6H5561b0wFGgvAKZ2x',"Player's upgrade pool"],['assets/media/brlr-wave-chart.jpg','Wave difficulty curve','https://drive.google.com/file/d/17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy/view','Read the doc &rarr;']],'Big Red, Little Red','feature'),video:drv('1lifCCPKVOt1xbB1htQqCfGNk6IhvKIID','Big Red, Little Red trailer'),
+      shots:media([['1OUhREg6VNhH-YxSNvaEImn_hG0-3emX6','Enemy waves ramping up'],['1G99_ngCOning-J6H5561b0wFGgvAKZ2x',"Player's upgrade pool"],['assets/media/brlr-wave-chart.jpg','Wave difficulty curve','https://drive.google.com/file/d/17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy/view','Read the doc &rarr;']],'Big Red, Little Red','feature'),video:mp4('assets/media/bigred-trailer.mp4','Big Red, Little Red trailer','assets/media/bigred-poster.jpg'),
       text:['A 2-player local co-op action game. Little Red shoots and throws grenades, Big Red dashes and pushes enemies (and Little Red) around, and together they hold off escalating enemy waves.'],
       did:['Designed the core systems','Balanced each player\'s upgrade pool','Designed, balanced and programmed the enemies and the wave-difficulty curve','Programmed Little Red end to end'],
       btns:[{t:'Play on itch.io &rarr;',u:'https://yoavstad.itch.io/big-red-little-red'},{t:'Read the Systems Design Log &rarr;',u:'#docs/log',g:1,go:1}]})}},
@@ -78,7 +80,7 @@
     {id:'bumping',name:'Bumping Mayhem',tag:'School',render:function(){return project({
       badges:['Student game - Howest DAE','Trailer','Play in browser'],
       meta:[['Type','School project'],['School','Howest DAE'],['Role','Game Lead & Lead Designer'],['Team','3'],['Engine','Unity'],['Duration','2 months']],
-      shots:media([['1kT9R-Nh_tJxOmiz1BHADCPT8s8LVQMSK','Power-up picks'],['1iL-bk2c6fMMnhC12fEN8hYpuj0qQKWLh','Wave start'],['assets/media/bumping-ramming.gif','Ramming enemies'],['1CcYqxa3JwhsoZTBzn2tJPdlfz091zp_m','Bubble shield']],'Bumping Mayhem'),video:drv('1A48kiYYDJ9Njw9wyQY-AtYR6cu7Ip7U-','Bumping Mayhem trailer','assets/posters/bumping-mayhem.jpg'),
+      shots:media([['1kT9R-Nh_tJxOmiz1BHADCPT8s8LVQMSK','Power-up picks'],['1iL-bk2c6fMMnhC12fEN8hYpuj0qQKWLh','Wave start'],['assets/media/bumping-ramming.gif','Ramming enemies'],['1CcYqxa3JwhsoZTBzn2tJPdlfz091zp_m','Bubble shield']],'Bumping Mayhem'),video:mp4('assets/media/bumping-trailer.mp4','Bumping Mayhem trailer','assets/posters/bumping-mayhem.jpg'),
       text:['A vehicular wave-defense game where the player rams, tricks, and power-ups their way through escalating enemy hordes to protect and repair a central objective.','Power-ups are tuned to scale exponentially, meaning specialization beats generalism: a deliberate risk/reward design.'],
       callout:['Playtesting revealed a core feel problem: enemies clustering on the objective meant the player kept accidentally hitting it when trying to ram enemies, killing momentum and punishing aggression.','My solution was a one-way bubble shield. Enemies push against it from outside, but the player drives through freely. This separated the collision domains cleanly and made aggressive play feel satisfying rather than frustrating.'],
       did:['Designed the exponential power-up system','Tuned enemy waves on a sine-wave difficulty curve, alternating pressure with breathing room','Designed the one-way bubble shield around the objective'],
@@ -140,7 +142,10 @@
     var st='',th='',fb='';
     show.forEach(function(s,i){
       var on=i?'':' on',lab=s.label||('View '+(i+1)),vid=!!(s.drive||s.html),thumb=s.thumb||s.poster||s;
-      if(s.gif){   /* an animated GIF shown like a picture (it rotates on like the others); until the GIF file exists the poster stands in for it */
+      if(s.loop){   /* a short silent video that plays and loops by itself, like a GIF but about 10x lighter */
+        var lp=pic(s.poster,1600);
+        st+='<div class="pf-slide pf-gif'+on+'" style="--bg:url('+lp+')"><video class="pf-loop" muted loop playsinline autoplay preload="'+(i?'none':'auto')+'" poster="'+lp+'" aria-label="'+esc(name+' - '+lab.toLowerCase())+'"><source src="'+s.loop+'" type="video/mp4"></video></div>';
+      }else if(s.gif){   /* an animated GIF shown like a picture (it rotates on like the others); until the GIF file exists the poster stands in for it */
         var g=pic(s.gif),pp=pic(s.poster||s.gif,1600);
         st+='<div class="pf-slide pf-gif'+on+'" style="--bg:url('+pp+')"><img '+(i?'data-src':'src')+'="'+g+'" alt="'+esc(name+' - '+lab.toLowerCase())+'" onerror="this.onerror=null;this.src=\''+pp+'\'" onload="this.classList.remove(\'broken\')"></div>';
       }else if(s.drive||s.html){
@@ -164,8 +169,8 @@
   }
   var art=[
     model('robuddy','Gambling Robuddy','4a99ecf45ff34b4883b108509dc871d4','cb9b632429364e7887e51bc4db8c1895/c5891164fa6c49aa81e861f4b787f461.jpeg',['A rigged and animated casino dealer robot, made for a "Robuddy" assignment: a friendly helper robot for an alternate sitcom-era world, with a clear use and nothing scary about it.','It has five animations and is my first project textured with a full PBR workflow. Modeled in Blender, textured in Substance Painter, shown in Unity.'],
-      [{gif:'assets/media/robuddy-anim.gif',poster:'assets/media/robuddy-poster.jpg',label:'Animation (GIF)'},'1W6D_m1CuFaYiDw4JISky-94yABsrvkZ5','158sIyJhMNqjoLj0TWYOGRoP2agA2frCq','1yoa-13cs9s20rq3tuA4GyCmqTWIQHdpO','15eZbU_WCg--bVFYTwM7NPtGH8a4v5leS',
-       {drive:'10BxLUJS0wEgpqEAdm40weFFR5osxMQWA',poster:'assets/media/robuddy-poster.jpg',label:'Animation'}]),
+      [{loop:'assets/media/robuddy-loop.mp4',poster:'assets/media/robuddy-poster.jpg',label:'Animation loop'},'1W6D_m1CuFaYiDw4JISky-94yABsrvkZ5','158sIyJhMNqjoLj0TWYOGRoP2agA2frCq','1yoa-13cs9s20rq3tuA4GyCmqTWIQHdpO','15eZbU_WCg--bVFYTwM7NPtGH8a4v5leS',
+       {html:mp4('assets/media/robuddy-animation.mp4','Gambling Robuddy - animation','assets/media/robuddy-poster.jpg'),thumb:'assets/media/robuddy-poster.jpg',label:'Animation'}]),
     model('risen','The Risen','32d7c5aa69764cd2ae5448291b02e1d6','b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg',['An RTS building of an artificial sun for the Solthari, a light-worshipping faction whose magic fades as clouds cut off their mountain peak - an engineered replacement light source built to sustain their civilization.','Built to the assignment\'s faction brief (Art Nouveau and Greek-inspired, gold and crystal) with building and upgrade animations across three growth stages. Modeled and animated in Blender, textured in Substance Painter, rendered in Unity.'],
       [{gif:'assets/media/risen-anim.gif',poster:SKFB+'32d7c5aa69764cd2ae5448291b02e1d6/thumbnails/b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg',label:'Animation (GIF)'},
        {html:'<div class="pf-video"><iframe data-thumb="'+SKFB+'32d7c5aa69764cd2ae5448291b02e1d6/thumbnails/b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg" src="https://player.vimeo.com/video/1229128149?title=0&byline=0&portrait=0&playsinline=1" title="The Risen - animation preview" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'+vfall('https://vimeo.com/1229128149','Vimeo'),label:'Animation'}]),
