@@ -162,7 +162,7 @@
         var dv=src.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
         if(dv&&f.parentNode){var dp=f.getAttribute('data-poster');   /* data-poster = a picture file of ours, or a Drive picture id; without it Google's own frame from the video is used */
           f.insertAdjacentHTML('afterend','<span class="pf-poster" style="background-image:url('+(dp?(/[\/.]/.test(dp)?dp:'https://lh3.googleusercontent.com/d/'+dp+'=w1600-rj'):'https://drive.google.com/thumbnail?id='+dv[1]+'&sz=w1600')+')"><span><i></i>Play video</span></span>')}
-        if(!/youtube|vimeo|sketchfab/.test(src))return;   /* the itch.io widget is a small card, and Google Drive videos have no autoplay (a facade there would cost a second click), so both load in place (lazily) */
+        if(!/sketchfab/.test(src))return;   /* videos (YouTube, Vimeo, Drive) load their real player in place, so ONE click on the player's own play button starts them (a click-to-load picture cost a second click wherever the browser blocks autoplay); only the heavy 3D viewer waits for a click */
         var b=document.createElement('button');b.type='button';
         b.className='pf-lazy '+(f.className||'');
         b.setAttribute('data-src',src);if(f.title)b.setAttribute('data-title',f.title);
@@ -195,18 +195,37 @@
         body.setAttribute('data-tab',key);
         var multi=S.items.length>1;
         var cards=!!(tab&&tab.cards);
-        body.innerHTML=(tab&&tab.intro?tab.intro:'')+(cards?'<div class="pf-cards">':'')+list.map(function(x){
+        /* carousel: the projects of a tab are shown one at a time, with arrows and their names above them */
+        var car=!!(S.carousel&&!cards&&list.length>1),act=list[0].id;
+        list.forEach(function(x){if(x.id===id)act=x.id});
+        body.innerHTML=(tab&&tab.intro?tab.intro:'')+(cards?'<div class="pf-cards">':'')+
+          (car?'<div class="pf-gcar"><div class="pf-gnav"><button type="button" class="pf-ga prev" aria-label="Previous project">&lsaquo;</button><div class="pf-gpills">'+list.map(function(x){return '<button type="button" class="pf-gp" data-go="'+sec+'/'+x.id+'">'+esc(x.name)+'</button>'}).join('')+'</div><button type="button" class="pf-ga next" aria-label="Next project">&rsaquo;</button></div>':'')+
+          list.map(function(x){
           var html=lazify(x.render()).replace(/<iframe(?![^>]*loading=)/g,'<iframe loading="lazy"');
-          return '<section class="pf-item'+(cards?' card':'')+'" data-id="'+x.id+'">'+(multi&&!cards&&!x.nohead?'<header class="pf-ih"><h3 class="pf-it">'+esc(x.name)+'</h3>'+(x.tag?'<span class="pf-itag">'+esc(x.tag)+'</span>':'')+'<button type="button" class="pf-copy" title="Copy a link to this project" data-copy="'+sec+'/'+x.id+'">Copy link</button></header>':'')+html+'</section>'}).join('')+(cards?'</div>':'');
+          if(car&&x.id!==act)html=html.replace(/<iframe([^>]*?) src="/g,'<iframe$1 data-real="');   /* a hidden project's players load only when it is shown */
+          return '<section class="pf-item'+(cards?' card':'')+(car&&x.id!==act?' gc-off':'')+'" data-id="'+x.id+'">'+(multi&&!cards&&!x.nohead?'<header class="pf-ih"><h3 class="pf-it">'+esc(x.name)+'</h3>'+(x.tag?'<span class="pf-itag">'+esc(x.tag)+'</span>':'')+'<button type="button" class="pf-copy" title="Copy a link to this project" data-copy="'+sec+'/'+x.id+'">Copy link</button></header>':'')+html+'</section>'}).join('')+(car?'</div>':'')+(cards?'</div>':'');
         over.querySelectorAll('.pf-tab').forEach(function(b){var on=b.getAttribute('data-tab')===key;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1});
       }
+      var gc=body.querySelector('.pf-gcar');
+      if(gc){var want=list.some(function(x){return x.id===id})?id:list[0].id;gameGo(gc,want);it={id:want}}
       eqItems(body);showInit(body);
       cur.item=it.id;
-      var t=(id&&id!==key)?body.querySelector('[data-id="'+it.id+'"]'):null;
+      var t=(!gc&&id&&id!==key)?body.querySelector('[data-id="'+it.id+'"]'):null;
       body.scrollTop=t?Math.max(0,t.getBoundingClientRect().top-body.getBoundingClientRect().top+body.scrollTop-4):0;
     }
+    /* carousel: show one project, stop the players of the one that is hidden */
+    function stopPlayers(el){el.querySelectorAll('iframe').forEach(function(f){
+      if(f.getAttribute('src')&&f.getAttribute('src')!=='about:blank'){f.setAttribute('data-real',f.getAttribute('src'));f.src='about:blank'}
+      var v=f.closest('.pf-video');if(v){v.classList.remove('played');var ps=v.querySelector('.pf-poster');if(ps)ps.classList.remove('gone')}})}
+    function gameGo(gc,id){
+      gc.querySelectorAll('.pf-item').forEach(function(e){var on=e.getAttribute('data-id')===id;
+        if(!on&&!e.classList.contains('gc-off')){stopPlayers(e)}
+        e.classList.toggle('gc-off',!on);
+        if(on)e.querySelectorAll('iframe[data-real]').forEach(function(f){f.src=f.getAttribute('data-real');f.removeAttribute('data-real')})});
+      gc.querySelectorAll('.pf-gp').forEach(function(b){var on=b.getAttribute('data-go').split('/')[1]===id;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'true':'false')})}
     function itemIndex(){
       var body=over.querySelector('.pf-body'),items=D[cur.sec].items,i=-1,top=body.getBoundingClientRect().top;
+      if(body.querySelector('.pf-gcar')){items.forEach(function(x,k){if(x.id===cur.item)i=k});return Math.max(i,0)}
       items.forEach(function(x,k){var e=body.querySelector('[data-id="'+x.id+'"]');if(!e)return;if(i<0||e.getBoundingClientRect().top-top<=24)i=k});
       return Math.max(i,0)}
     /* 3D art: rotating presentation (pictures and animation) shown above the 3D viewer */
@@ -276,7 +295,7 @@
     window.addEventListener('hashchange',route);
     /* clicking into a Drive player moves focus into its iframe: that is the moment to remove the picture laid over it */
     window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;
-      if(a&&a.tagName==='IFRAME'&&a.parentNode){var ps=a.parentNode.querySelector('.pf-poster');if(ps){ps.classList.add('gone');a.parentNode.classList.add('played')}}},0)});
+      if(a&&a.tagName==='IFRAME'&&a.parentNode){var ps=a.parentNode.querySelector('.pf-poster');if(ps)ps.classList.add('gone');if(a.parentNode.classList.contains('pf-video'))a.parentNode.classList.add('played')}},0)});
 
     /* clicks inside panel: read-here embeds, in-page links, contact form */
     over.addEventListener('click',function(e){
@@ -288,6 +307,11 @@
         var done=function(){cp.textContent='Link copied';cp.classList.add('ok');setTimeout(function(){cp.textContent='Copy link';cp.classList.remove('ok')},1800)};
         if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)});else{prompt('Copy this link',u)}
         return}
+      var gp=e.target.closest('.pf-gp');
+      if(gp){setHash(gp.getAttribute('data-go'));return}
+      var ga=e.target.closest('.pf-ga');
+      if(ga){var ps=[].slice.call(ga.closest('.pf-gcar').querySelectorAll('.pf-gp')),pi=0;ps.forEach(function(b,k){if(b.classList.contains('on'))pi=k});
+        pi=(pi+(ga.classList.contains('next')?1:-1)+ps.length)%ps.length;setHash(ps[pi].getAttribute('data-go'));return}
       var sa=e.target.closest('.pf-sa,.pf-st');
       if(sa){var sh=sa.closest('.pf-show'),c=+sh.getAttribute('data-cur');
         sh.setAttribute('data-auto','0');   /* the visitor took over: stop rotating by itself */
