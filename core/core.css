@@ -926,3 +926,15 @@ body[data-theme=workshop] .pf-gp.on{border-color:#2f7a62;color:#2a1a0e}
 /* v68 - games one after another; the row of names stays at the top of the panel and jumps to each game */
 .pf-jump{position:sticky;top:-16px;z-index:6;width:auto;margin:-16px -24px 8px;padding:12px 24px 10px;background:var(--kit-cream,var(--pbg));border-bottom:1px solid rgba(90,59,34,.18)}
 @media (max-width:760px){.pf-jump{top:-14px;margin:-14px -12px 8px;padding:10px 12px 8px}}
+/* v70 - one gap between sections everywhere: 30px after the last block of a section, then the divider */
+.pf-item:not(.card){padding-bottom:30px}
+.pf-item:not(.card)>:last-child{margin-bottom:0}
+.pf-model .pf-mt{margin-bottom:0}.pf-mt p:last-child{margin-bottom:0}
+/* name tabs on every section: below the name plaque, one scrollable row on phones */
+.pf-jump{z-index:4}
+@media (max-width:760px){
+  .pf-jump .pf-gpills{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:2px}
+  .pf-jump .pf-gpills::-webkit-scrollbar{display:none}
+  .pf-jump .pf-gp{flex:none;padding:5px 12px;font-size:13px}
+  body[data-theme=workshop] .pf-frame:not(:has(.pf-tabs)) .pf-jump{top:-34px;margin-top:-34px;padding-top:40px}
+}
