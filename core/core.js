@@ -216,7 +216,7 @@
       eqItems(body);showInit(body);
       cur.item=it.id;
       var t=(!gc&&id&&id!==key)?body.querySelector('[data-id="'+it.id+'"]'):null,jn=body.querySelector('.pf-jump');
-      var to=t?Math.max(0,t.getBoundingClientRect().top-body.getBoundingClientRect().top+body.scrollTop-4-(jn?jn.offsetHeight:0)):0;
+      var th=t&&jn?(t.querySelector('h3,.pf-ttl')||t):t;var to=th?Math.max(0,th.getBoundingClientRect().top-body.getBoundingClientRect().top+body.scrollTop-(jn?jn.offsetHeight+12:4)):0;
       if(jn&&body._glide&&!(motion&&motion.matches))glide(body,to);else body.scrollTop=to;
       body._glide=0;
       if(jn){var spy=function(){var top=body.getBoundingClientRect().top+jn.offsetHeight+40,on=null;
