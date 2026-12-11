@@ -216,13 +216,20 @@
       eqItems(body);showInit(body);
       cur.item=it.id;
       var t=(!gc&&id&&id!==key)?body.querySelector('[data-id="'+it.id+'"]'):null,jn=body.querySelector('.pf-jump');
-      body.scrollTop=t?Math.max(0,t.getBoundingClientRect().top-body.getBoundingClientRect().top+body.scrollTop-4-(jn?jn.offsetHeight:0)):0;
+      var to=t?Math.max(0,t.getBoundingClientRect().top-body.getBoundingClientRect().top+body.scrollTop-4-(jn?jn.offsetHeight:0)):0;
+      if(jn&&body._glide&&!(motion&&motion.matches))glide(body,to);else body.scrollTop=to;
+      body._glide=0;
       if(jn){var spy=function(){var top=body.getBoundingClientRect().top+jn.offsetHeight+40,on=null;
           body.querySelectorAll('.pf-item').forEach(function(e){if(!on||e.getBoundingClientRect().top<=top)on=e.getAttribute('data-id')});
           if(body.scrollTop+body.clientHeight>=body.scrollHeight-2){var l=body.querySelectorAll('.pf-item');on=l[l.length-1].getAttribute('data-id')}
           jn.querySelectorAll('.pf-gp').forEach(function(b){var o=b.getAttribute('data-go').split('/')[1]===on;b.classList.toggle('on',o);b.setAttribute('aria-current',o?'true':'false')})};
         body.onscroll=spy;spy()}else body.onscroll=null;
     }
+    /* game name tabs: a quick, eased scroll to the game (about 0.45 s) instead of a jump */
+    function glide(el,to){var from=el.scrollTop,d=to-from,t0=null,dur=Math.min(650,320+Math.abs(d)*.04);if(!d)return;
+      cancelAnimationFrame(el._ga);
+      function step(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;el.scrollTop=from+d*e;if(k<1)el._ga=requestAnimationFrame(step)}
+      el._ga=requestAnimationFrame(step)}
     /* carousel: show one project, stop the players of the one that is hidden */
     function stopPlayers(el){el.querySelectorAll('video:not(.pf-loop)').forEach(function(v){v.pause()});el.querySelectorAll('iframe').forEach(function(f){
       if(f.getAttribute('src')&&f.getAttribute('src')!=='about:blank'){f.setAttribute('data-real',f.getAttribute('src'));f.src='about:blank'}
@@ -322,7 +329,7 @@
       var vp=e.target.closest('.pf-vplay');   /* our own videos: the big play button starts the video at once (one click), then the browser's controls take over */
       if(vp){var vv=vp.parentNode.querySelector('video');vp.remove();vv.parentNode.classList.add('played');var pr=vv.play();if(pr&&pr.catch)pr.catch(function(){});return}
       var gp=e.target.closest('.pf-gp');
-      if(gp){setHash(gp.getAttribute('data-go'));return}
+      if(gp){var gb=over.querySelector('.pf-body');if(gb)gb._glide=1;var gg=gp.getAttribute('data-go');if(location.hash==='#'+gg)route();else setHash(gg);return}
       var ga=e.target.closest('.pf-ga');
       if(ga){var ps=[].slice.call(ga.closest('.pf-gcar').querySelectorAll('.pf-gp')),pi=0;ps.forEach(function(b,k){if(b.classList.contains('on'))pi=k});
         pi=(pi+(ga.classList.contains('next')?1:-1)+ps.length)%ps.length;setHash(ps[pi].getAttribute('data-go'));return}
