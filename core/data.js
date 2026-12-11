@@ -6,7 +6,7 @@
   var PREV=function(id){return 'https://drive.google.com/file/d/'+id+'/preview'};
   var DL=function(id){return 'https://drive.google.com/uc?export=download&id='+id};
   var WEEBLY='https://yoavstadler.weebly.com/uploads/1/5/3/9/153988856/';
-  var CV='https://drive.google.com/file/d/1gcEmQcEfi3NBi9tTSo0CpcGJJECU0DMk/view?usp=sharing';
+  var CV='https://drive.google.com/file/d/1i06O5ROfzLF3q-SL2SiW7vJx6uy4qYLX/view?usp=sharing';   /* new CV (Dec 2026) on Google Drive - the same link is used on the classic site and Weebly */
 
   function badges(a){return '<div class="pf-badges">'+a.map(function(b,i){return '<span class="pf-badge'+(i?' ghost':'')+'">'+esc(b)+'</span>'}).join('')+'</div>'}
   function meta(a){return '<dl class="pf-meta">'+a.map(function(m){
@@ -238,14 +238,12 @@
     cv:CV,
     sections:{
       games:{title:'Games',blurb:'Shipped mobile titles, student games and jam entries',items:games,carousel:true,   /* carousel: one game at a time inside a tab, with arrows and the game names (false = the games one after another) */
-        tabs:[{id:'jams',name:'Game Jams',ids:['bigred','clockout']},{id:'student',name:'Student Games',ids:['bumping','warped','worldly']},{id:'shipped',name:'Shipped Games',ids:['shipped']}],
-        more:[{t:'Shipped Games page',u:'https://yoavstadler.weebly.com/shipped-games.html'},{t:'Student Games page',u:'https://yoavstadler.weebly.com/student-games.html'},{t:'Game Jams page',u:'https://yoavstadler.weebly.com/game-jams.html'}]},
+        tabs:[{id:'jams',name:'Game Jams',ids:['bigred','clockout']},{id:'student',name:'Student Games',ids:['bumping','warped','worldly']},{id:'shipped',name:'Shipped Games',ids:['shipped']}]},
       docs:{title:'Documentation',blurb:'Fan GDDs and systems design logs',items:docs.slice(-1).concat(docs.slice(0,-1)),
-        tabs:[{id:'logs',name:'Systems Logs',ids:['log']},{id:'fan',name:'Fan GDDs',cards:true,intro:fanNote,ids:['hollow','hades','bg3','ghost','ori','days']}],
-        more:[{t:'Fan GDD page',u:'https://yoavstadler.weebly.com/fan-gdd-series.html'},{t:'Systems Documentation page',u:'https://yoavstadler.weebly.com/system-documents.html'}]},
-      art:{title:'3D Art',blurb:'Blender, Substance Painter and Unity',items:art,more:[{t:'3D Art page',u:'https://yoavstadler.weebly.com/3d-art.html'}]},
-      about:{title:'About Me',blurb:'Character sheet, off the clock, experience and education',items:about,more:[{t:'Classic site',u:'https://yoavstadler.weebly.com'}]},
-      contact:{title:'Contact',blurb:'Email, phone, CV and a message form',items:contact,more:[{t:'Contact page',u:'https://yoavstadler.weebly.com/contact.html'}]}
+        tabs:[{id:'logs',name:'Systems Logs',ids:['log']},{id:'fan',name:'Fan GDDs',cards:true,intro:fanNote,ids:['hollow','hades','bg3','ghost','ori','days']}]},
+      art:{title:'3D Art',blurb:'Blender, Substance Painter and Unity',items:art},
+      about:{title:'About Me',blurb:'Character sheet, off the clock, experience and education',items:about},
+      contact:{title:'Contact',blurb:'Email, phone, CV and a message form',items:contact}
     }
   };
 })();

@@ -16,8 +16,9 @@
 
     var skip=h('a','pf-skip','Skip to sections');skip.href='#pf-menu';skip.onclick=function(e){e.preventDefault();var b=document.querySelector('.pf-menu button');if(b)b.focus()};root.appendChild(skip);
     /* top bar */
-    var bar=h('div','pf-bar','<b>Yoav Stadler<span>Game &middot; Systems Designer</span></b><nav><a href="'+window.PF_DATA.cv+'" target="_blank" rel="noopener">CV</a><a href="https://yoavstadler.weebly.com">Classic site</a></nav>');
+    var bar=h('div','pf-bar','<b><a class="pf-home" href="#" title="Back to the workshop">Yoav Stadler<span>Game &middot; Systems Designer</span></a></b><nav><a href="'+window.PF_DATA.cv+'" target="_blank" rel="noopener">CV</a><a href="https://yoavstadler.weebly.com">Classic site</a></nav>');
     root.appendChild(bar);
+    bar.querySelector('.pf-home').addEventListener('click',function(e){e.preventDefault();setHash('')});   /* the name in the top line goes back to the workshop (closes any open section) */
 
     /* stage + svg */
     var stage=h('div','pf-stage'+(cfg.reelBehind?' behind':''));root.appendChild(stage);
@@ -146,7 +147,7 @@
         '<div class="pf-head"><div class="ttl"><small>'+esc(f.name)+'</small><h2>'+esc(f.sign||S.title)+'</h2></div>'+(cfg.icons&&cfg.icons[sec]?'<img class="pf-icon" src="'+cfg.icons[sec]+'" alt="">':'')+'<button class="pf-x" type="button" aria-label="Close">&times;</button></div>'+
         (S.tabs?'<div class="pf-tabs" role="tablist" aria-label="'+esc(S.title)+' categories">'+S.tabs.map(function(t){return '<button type="button" role="tab" class="pf-tab" data-tab="'+t.id+'" aria-selected="false">'+esc(t.name)+'</button>'}).join('')+'</div>':'')+
         '<div class="pf-body" tabindex="0"></div>'+
-        '<div class="pf-foot"><span>'+esc(S.blurb)+'</span><span>'+S.more.map(function(m){return '<a href="'+m.u+'">'+esc(m.t)+' &rarr;</a>'}).join(' &nbsp; ')+'</span></div></div>';
+        '<div class="pf-foot"><span>'+esc(S.blurb)+'</span><span>'+(S.more||[]).map(function(m){return '<a href="'+m.u+'">'+esc(m.t)+' &rarr;</a>'}).join(' &nbsp; ')+'</span></div></div>';
       over.querySelector('.pf-x').onclick=function(){setHash('')};
     }
     function tabOf(S,id){
