@@ -1,16 +1,12 @@
 /* Shared engine styles for the landing concepts.
    Each concept sets body[data-theme] and only changes the colour variables below. */
-/* Two fonts on the whole site: IM Fell English (titles, signs, labels, buttons) and Alegreya Sans (everything else). Both are served from assets/fonts. Fell has one weight, so it is mapped to 400-700 to avoid fake bold. Digits everywhere come from digits-lining.woff2 (Alegreya Sans lining figures) so numbers sit on the line. */
-@font-face{font-family:"IM Fell English";font-style:normal;font-weight:400 700;font-display:swap;size-adjust:105%;src:url(../assets/fonts/im-fell-english-400.woff2) format("woff2")}
-@font-face{font-family:"IM Fell English";font-style:italic;font-weight:400 700;font-display:swap;size-adjust:105%;src:url(../assets/fonts/im-fell-english-400-italic.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:300 400;font-display:swap;size-adjust:108%;src:url(../assets/fonts/alegreya-sans-400.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:500 600;font-display:swap;size-adjust:108%;src:url(../assets/fonts/alegreya-sans-500.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:700 900;font-display:swap;size-adjust:108%;src:url(../assets/fonts/alegreya-sans-700.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-style:italic;font-weight:300 500;font-display:swap;size-adjust:108%;src:url(../assets/fonts/alegreya-sans-400-italic.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-style:italic;font-weight:600 900;font-display:swap;size-adjust:108%;src:url(../assets/fonts/alegreya-sans-700-italic.woff2) format("woff2")}
-@font-face{font-family:"Fell Digits";font-style:normal;font-weight:400 700;font-display:swap;size-adjust:111%;unicode-range:U+0030-0039;src:url(../assets/fonts/digits-lining.woff2) format("woff2")}
-@font-face{font-family:"Fell Digits";font-style:italic;font-weight:400 700;font-display:swap;size-adjust:111%;unicode-range:U+0030-0039;src:url(../assets/fonts/digits-lining-italic.woff2) format("woff2")}
-:root{--bar:44px;--head:"Fell Digits","IM Fell English",serif;--body:"Fell Digits","Alegreya Sans",sans-serif}
+/* Two fonts on the whole site: Pirata One (titles, signs, labels, buttons) and Fondamento (everything else). Both are served from assets/fonts and have one weight, so each face covers 400-700 to avoid fake bold. Digits come from digits-lining.woff2 (Alegreya lining figures) because Fondamento only has old-style numbers. */
+@font-face{font-family:"Pirata One";font-style:normal;font-weight:400 700;font-display:swap;size-adjust:110%;src:url(../assets/fonts/pirata-one.woff2) format("woff2")}
+@font-face{font-family:"Fondamento";font-style:normal;font-weight:400 700;font-display:swap;src:url(../assets/fonts/fondamento.woff2) format("woff2")}
+@font-face{font-family:"Fondamento";font-style:italic;font-weight:400 700;font-display:swap;src:url(../assets/fonts/fondamento-italic.woff2) format("woff2")}
+@font-face{font-family:"Lining Digits";font-style:normal;font-weight:400 700;font-display:swap;unicode-range:U+0030-0039;src:url(../assets/fonts/digits-lining.woff2) format("woff2")}
+@font-face{font-family:"Lining Digits";font-style:italic;font-weight:400 700;font-display:swap;unicode-range:U+0030-0039;src:url(../assets/fonts/digits-lining-italic.woff2) format("woff2")}
+:root{--bar:44px;--head:"Pirata One",serif;--body:"Lining Digits","Fondamento",serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--edge);color:var(--ink);font:16px/1.55 var(--body);font-variant-numeric:lining-nums;overflow:hidden}
