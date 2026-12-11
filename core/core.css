@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--edge);color:var(--ink);font:16px/1.55 var(--body);font-variant-numeric:lining-nums;overflow:hidden}
-body[data-theme=crossroads]{--edge:#050d0a;--pbg:#10211a;--ink:#efe6cf;--ink2:#b9ad8c;--acc:#C8922A;--acc-hi:#f0bf5a;--line:rgba(200,146,42,.38);--card:rgba(255,255,255,.045);--pshadow:rgba(0,0,0,.65);--btn-ink:#1a1206;--topbar:rgba(5,13,10,.72)}
+body[data-theme=crossroads]{--edge:#050d0a;--pbg:#10211a;--ink:#efeacf;--ink2:#b9ad8c;--acc:#C8922A;--acc-hi:#f0bf5a;--line:rgba(200,146,42,.38);--card:rgba(255,255,255,.045);--pshadow:rgba(0,0,0,.65);--btn-ink:#1a1206;--topbar:rgba(5,13,10,.72)}
 body[data-theme=wizard]{--edge:#140c22;--pbg:#ead9b3;--ink:#33241a;--ink2:#6a5238;--acc:#7b3fa6;--acc-hi:#b680e0;--line:rgba(90,60,30,.4);--card:rgba(255,255,255,.38);--pshadow:rgba(10,0,25,.7);--btn-ink:#fff;--topbar:rgba(20,12,34,.72)}
 body[data-theme=dungeon]{--edge:#0b0907;--pbg:#1b1713;--ink:#eadfc8;--ink2:#a89b82;--acc:#e0742a;--acc-hi:#ffa24f;--line:rgba(224,116,42,.4);--card:rgba(255,255,255,.04);--pshadow:rgba(0,0,0,.75);--btn-ink:#1a0d04;--topbar:rgba(11,9,7,.72)}
 body[data-theme=guild]{--edge:#1f130b;--pbg:#f0e4c8;--ink:#2d1f12;--ink2:#6b5237;--acc:#a8321f;--acc-hi:#d4553a;--line:rgba(90,55,25,.4);--card:rgba(255,255,255,.4);--pshadow:rgba(15,6,0,.7);--btn-ink:#fff;--topbar:rgba(31,19,11,.72)}
@@ -18,11 +18,11 @@ a{color:var(--acc-hi)}
 button,input,textarea,select{font:inherit;color:inherit}
 
 /* ---------- top bar ---------- */
-.pf-bar{position:fixed;left:0;right:0;top:0;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:var(--topbar);z-index:30;color:#efe6cf;border-bottom:1px solid rgba(255,255,255,.08)}
+.pf-bar{position:fixed;left:0;right:0;top:0;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:var(--topbar);z-index:30;color:#efeacf;border-bottom:1px solid rgba(255,255,255,.08)}
 .pf-bar b{font-family:var(--head);letter-spacing:.04em;font-size:16px;white-space:nowrap}
 .pf-bar b span{opacity:.7;font-weight:400;font-size:13px;margin-left:8px;letter-spacing:.08em;text-transform:uppercase}
 .pf-bar nav{display:flex;gap:6px;align-items:center}
-.pf-bar nav a{color:#efe6cf;text-decoration:none;font-size:13px;padding:5px 10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;white-space:nowrap}
+.pf-bar nav a{color:#efeacf;text-decoration:none;font-size:13px;padding:5px 10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;white-space:nowrap}
 .pf-bar nav a:hover{border-color:var(--acc-hi);color:var(--acc-hi)}
 
 /* ---------- stage ---------- */
@@ -35,7 +35,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .hot:hover .hot-art,.hot:focus-visible .hot-art,.hot.peek .hot-art{transform:scale(1.045)}
 .hot:hover,.hot:focus-visible,.hot.peek{filter:brightness(1.22) drop-shadow(0 0 14px var(--acc-hi))}
 .hot .plq rect{fill:rgba(10,8,5,.82);stroke:var(--acc);stroke-width:2}
-.hot .plq text{fill:#f3e8c9;font:700 19px var(--head);text-anchor:middle;dominant-baseline:central;letter-spacing:.04em;pointer-events:none}
+.hot .plq text{fill:#f3eec9;font:700 19px var(--head);text-anchor:middle;dominant-baseline:central;letter-spacing:.04em;pointer-events:none}
 .hot:hover .plq rect,.hot:focus-visible .plq rect,.hot.peek .plq rect{fill:var(--acc);}
 .hot:hover .plq text,.hot:focus-visible .plq text,.hot.peek .plq text{fill:var(--btn-ink)}
 .ping{fill:none;stroke:var(--acc-hi);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:ping 3.2s ease-out infinite;pointer-events:none}
@@ -74,12 +74,12 @@ button,input,textarea,select{font:inherit;color:inherit}
 
 /* ---------- quick menu + hint + tooltip ---------- */
 .pf-menu{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;z-index:8;background:rgba(8,6,4,.8);padding:6px;border-radius:999px;border:1px solid rgba(255,255,255,.14)}
-.pf-menu button{display:flex;align-items:center;gap:7px;border:1px solid transparent;background:transparent;color:#f3e8c9;padding:6px 14px 6px 8px;border-radius:999px;cursor:pointer;font-size:14px;white-space:nowrap}
+.pf-menu button{display:flex;align-items:center;gap:7px;border:1px solid transparent;background:transparent;color:#f3eec9;padding:6px 14px 6px 8px;border-radius:999px;cursor:pointer;font-size:14px;white-space:nowrap}
 .pf-menu button kbd{font:700 11px/1 var(--body);background:rgba(255,255,255,.14);padding:4px 6px;border-radius:5px}
 .pf-menu button:hover,.pf-menu button:focus-visible{border-color:var(--acc-hi);background:rgba(255,255,255,.08);outline:none}
-.pf-hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:8;background:rgba(8,6,4,.7);color:#f3e8c9;padding:7px 16px;border-radius:999px;font-size:13px;border:1px solid rgba(255,255,255,.14);transition:opacity .8s;pointer-events:none;white-space:nowrap}
+.pf-hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:8;background:rgba(8,6,4,.7);color:#f3eec9;padding:7px 16px;border-radius:999px;font-size:13px;border:1px solid rgba(255,255,255,.14);transition:opacity .8s;pointer-events:none;white-space:nowrap}
 .pf-hint.gone{opacity:0}
-.pf-tip{position:fixed;z-index:40;pointer-events:none;background:rgba(8,6,4,.92);color:#f3e8c9;border:1px solid var(--acc);padding:7px 12px;border-radius:8px;font-size:13px;opacity:0;transform:translate(-50%,-130%);transition:opacity .15s;max-width:260px;text-align:center}
+.pf-tip{position:fixed;z-index:40;pointer-events:none;background:rgba(8,6,4,.92);color:#f3eec9;border:1px solid var(--acc);padding:7px 12px;border-radius:8px;font-size:13px;opacity:0;transform:translate(-50%,-130%);transition:opacity .15s;max-width:260px;text-align:center}
 .pf-tip.on{opacity:1}
 .pf-tip b{display:block;font-family:var(--head);font-size:15px;color:var(--acc-hi)}
 
@@ -257,14 +257,14 @@ body[data-theme=crossroads] .pf-btn.ghost,body[data-theme=dungeon] .pf-btn.ghost
 @media (max-width:760px){.hbr{display:none}}
 
 /* ---------- Workshop concept (hand-drawn layered art) ---------- */
-body[data-theme=workshop]{--edge:#150e09;--pbg:#ead9b0;--ink:#2e2015;--ink2:#6a5239;--acc:#2f7a62;--acc-hi:#f0c060;--line:rgba(80,55,30,.42);--card:rgba(255,255,255,.4);--pshadow:rgba(10,5,0,.72);--btn-ink:#fff;--topbar:rgba(21,14,9,.78)}
+body[data-theme=workshop]{--edge:#150e09;--pbg:#eae1b0;--ink:#2e2015;--ink2:#6a5239;--acc:#2f7a62;--acc-hi:#f0c060;--line:rgba(80,55,30,.42);--card:rgba(255,255,255,.4);--pshadow:rgba(10,5,0,.72);--btn-ink:#fff;--topbar:rgba(21,14,9,.78)}
 .pf-reel.rect{box-shadow:0 0 0 1px #0b0d12}
 .pf-reel.rect:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 22px 7px rgba(6,8,12,.72)}
 .pf-reel.rect .pf-snd{z-index:3}
 .hot.cut,.hot.cut:hover,.hot.cut:focus-visible,.hot.cut.on,.hot.cut.peek,.pf-stage.spot .hot.cut:not(.on){filter:none}
 .hot.cut .ring{opacity:0;transition:opacity .16s ease-out}
 .hot.cut:hover .ring,.hot.cut:focus-visible .ring,.hot.cut.on .ring,.hot.cut.peek .ring{opacity:1}
-.hot.cut .wtag rect{fill:#e6d4a2;stroke:#2a1b12;stroke-width:1.6;transition:fill .2s}
+.hot.cut .wtag rect{fill:#e6dda2;stroke:#2a1b12;stroke-width:1.6;transition:fill .2s}
 .hot.cut .wtag path{fill:none;stroke:#2a1b12;stroke-width:1.3;stroke-linecap:round}
 .hot.cut .wtag circle{fill:#2a1b12}
 .hot.cut .wtag text{fill:#2a1b12;font:italic 700 15px var(--head);text-anchor:middle;dominant-baseline:central;pointer-events:none}
@@ -296,10 +296,10 @@ body[data-theme=workshop] .hot.cut .wtag text{font-size:12px;fill:#3a2616}
    Workshop UI kit skin (Gemini art in ../ui/). Only the workshop theme.
    Frame = 9-slice (stone corners, plain wood edges). Plaque = 3-slice.
    ====================================================================== */
-body[data-theme=workshop]{--kit-cream:#efe1bc}
+body[data-theme=workshop]{--kit-cream:#efe8bc}
 body[data-theme=workshop] .pf-frame{
   width:min(1120px,100%);height:min(800px,100%);
-  border:46px solid transparent;border-image:url(../ui/frame.png?v=64) 135 / 65px stretch;
+  border:46px solid transparent;border-image:url(../ui/frame.png?v=72) 135 / 65px stretch;
   border-radius:0;background:var(--kit-cream);background-clip:padding-box;
   box-shadow:none;filter:none;animation:pop .25s cubic-bezier(.2,.9,.3,1.2)}
 /* static shadow (a CSS filter on this big, scrolling element made every frame slow) */
@@ -311,7 +311,7 @@ body[data-theme=workshop] .pf-head .ttl{position:absolute;left:50%;top:-74px;tra
   display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:0 4px;
   border:0 solid transparent;border-width:0 44px;border-image:url(../ui/plaque.png?v=43) 0 82 0 82 fill / 0 44px 0 44px stretch}
 body[data-theme=workshop] .pf-head small{display:none}
-body[data-theme=workshop] .pf-head h2{margin:0;color:#f6ead0;font:700 clamp(19px,2.3vw,26px)/1 var(--head);letter-spacing:.04em;text-shadow:0 2px 0 #1b110a,0 0 12px rgba(0,0,0,.5)}
+body[data-theme=workshop] .pf-head h2{margin:0;color:#f6efd0;font:700 clamp(19px,2.3vw,26px)/1 var(--head);letter-spacing:.04em;text-shadow:0 2px 0 #1b110a,0 0 12px rgba(0,0,0,.5)}
 body[data-theme=workshop] .pf-head .pf-icon{display:none}
 body[data-theme=workshop] .pf-x{position:absolute;top:-40px;right:-14px;width:50px;height:50px;border:0;border-radius:0;padding:0;
   background:url(../ui/close.png?v=43) center/contain no-repeat;font-size:0;color:transparent;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
@@ -327,13 +327,13 @@ body[data-theme=workshop] .pf-item+.pf-item:before{content:"";position:absolute;
 body[data-theme=workshop] .pf-ih{margin-bottom:6px}
 body[data-theme=workshop] .pf-it{color:#2a1a0e}
 /* badges, buttons */
-body[data-theme=workshop] .pf-badge{border:0;border-radius:0;background:none;color:#f6ead0;padding:5px 14px;border:7px solid transparent;border-image:url(../ui/btn.png?v=43) 26 30 fill / 9px 11px stretch;font-size:11px;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.5)}
-body[data-theme=workshop] .pf-badge.ghost{color:#2f6b57;text-shadow:none;border-image:url(../ui/chip.png?v=43) 22 30 fill / 8px 12px stretch}
+body[data-theme=workshop] .pf-badge{border:0;border-radius:0;background:none;color:#f6efd0;padding:5px 14px;border:7px solid transparent;border-image:url(../ui/btn.png?v=43) 26 30 fill / 9px 11px stretch;font-size:11px;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+body[data-theme=workshop] .pf-badge.ghost{color:#2f6b57;text-shadow:none;border-image:url(../ui/chip.png?v=72) 22 30 fill / 8px 12px stretch}
 body[data-theme=workshop] .pf-badges{gap:6px 4px}
-body[data-theme=workshop] .pf-btn{background:none;border:10px solid transparent;border-image:url(../ui/btn.png?v=43) 26 30 fill / 13px 16px stretch;border-radius:0;color:#f6ead0!important;padding:3px 10px;text-shadow:0 1px 0 rgba(0,0,0,.55);filter:none}
+body[data-theme=workshop] .pf-btn{background:none;border:10px solid transparent;border-image:url(../ui/btn.png?v=43) 26 30 fill / 13px 16px stretch;border-radius:0;color:#f6efd0!important;padding:3px 10px;text-shadow:0 1px 0 rgba(0,0,0,.55);filter:none}
 body[data-theme=workshop] .pf-btn:hover,body[data-theme=workshop] .pf-btn:focus-visible{border-image:url(../ui/btn-hot.png?v=43) 26 64 fill / 13px 32px stretch;filter:none;outline:none}
-body[data-theme=workshop] .pf-btn.ghost{border-image:url(../ui/chip.png?v=43) 22 30 fill / 11px 15px stretch;color:#2f6b57!important;text-shadow:none}
-body[data-theme=workshop] .pf-btn.ghost:hover{border-image:url(../ui/btn-hot.png?v=43) 26 64 fill / 13px 32px stretch;color:#f6ead0!important}
+body[data-theme=workshop] .pf-btn.ghost{border-image:url(../ui/chip.png?v=72) 22 30 fill / 11px 15px stretch;color:#2f6b57!important;text-shadow:none}
+body[data-theme=workshop] .pf-btn.ghost:hover{border-image:url(../ui/btn-hot.png?v=43) 26 64 fill / 13px 32px stretch;color:#f6efd0!important}
 /* lists */
 body[data-theme=workshop] .pf-did ul,body[data-theme=workshop] .pf-body ul.pf-ul{list-style:none;padding-left:4px}
 body[data-theme=workshop] .pf-did li,body[data-theme=workshop] .pf-ul li{position:relative;padding-left:22px}
@@ -345,7 +345,7 @@ body[data-theme=workshop] .pf-body::-webkit-scrollbar{width:20px}
 body[data-theme=workshop] .pf-body::-webkit-scrollbar-track{background:url(../ui/track.png?v=43) center top/20px 38px repeat-y;border-radius:0}
 body[data-theme=workshop] .pf-body::-webkit-scrollbar-thumb{border:0 solid transparent;border-width:16px 0;border-image:url(../ui/thumb.png?v=43) 40 0 fill / 16px 0 stretch;background:none;min-height:56px}
 @media (max-width:760px){
-  body[data-theme=workshop] .pf-frame{width:100%;height:100%;border-width:26px;border-image:url(../ui/frame.png?v=64) 135 / 37px stretch;filter:none}
+  body[data-theme=workshop] .pf-frame{width:100%;height:100%;border-width:26px;border-image:url(../ui/frame.png?v=72) 135 / 37px stretch;filter:none}
   body[data-theme=workshop] .pf-head .ttl{top:-16px;height:44px;width:min(76%,360px);border-width:0 30px;border-image:url(../ui/plaque.png?v=43) 0 82 0 82 fill / 0 30px 0 30px stretch}
   body[data-theme=workshop] .pf-head h2{font-size:18px}
   body[data-theme=workshop] .pf-x{top:-18px;right:-14px;width:42px;height:42px}
@@ -402,22 +402,22 @@ body[data-theme=workshop] .pf-x:active{transform:scale(.94)}
 .pf-copy:hover,.pf-copy:focus-visible{border-color:var(--acc);color:var(--ink);outline:none}
 .pf-copy.ok{border-color:#2f8f5b;color:#2f8f5b}
 body[data-theme=workshop] .pf-tabs{padding:0 30px;border-bottom:0;margin-top:2px}
-body[data-theme=workshop] .pf-tab{color:#5a3b22;border-radius:0;border:7px solid transparent;border-image:url(../ui/chip.png?v=43) 22 30 fill / 8px 12px stretch;margin:0 4px 6px 0;padding:2px 19px;font-size:13px;box-shadow:none;background:none}
+body[data-theme=workshop] .pf-tab{color:#5a3b22;border-radius:0;border:7px solid transparent;border-image:url(../ui/chip.png?v=72) 22 30 fill / 8px 12px stretch;margin:0 4px 6px 0;padding:2px 19px;font-size:13px;box-shadow:none;background:none}
 body[data-theme=workshop] .pf-tab:hover{color:#2a1a0e}
-body[data-theme=workshop] .pf-tab.on{color:#f6ead0;border-image:url(../ui/btn.png?v=43) 26 30 fill / 9px 11px stretch;text-shadow:0 1px 0 #1b110a;box-shadow:none;background:none}
+body[data-theme=workshop] .pf-tab.on{color:#f6efd0;border-image:url(../ui/btn.png?v=43) 26 30 fill / 9px 11px stretch;text-shadow:0 1px 0 #1b110a;box-shadow:none;background:none}
 body[data-theme=workshop] .pf-tab:focus-visible{outline:2px solid #c8362b;outline-offset:1px}
 body[data-theme=workshop] .pf-copy{border-color:#9a7a4a;color:#5a3b22}
 body[data-theme=workshop] .pf-lazy span{background:rgba(31,21,12,.82);border-color:#c9a24f}
 /* Workshop top bar, hint, menu and tooltip: wood and parchment instead of plain dark pills */
 body[data-theme=workshop] .pf-bar{background:linear-gradient(#2a1b12,#1c110a);border-bottom:2px solid #8a6a36;box-shadow:0 2px 0 #0e0804,0 6px 14px rgba(0,0,0,.45)}
-body[data-theme=workshop] .pf-bar nav a{background:#3a2616;border:1px solid #a47c3e;color:#f1dfb4;box-shadow:inset 0 1px 0 rgba(255,225,160,.18)}
+body[data-theme=workshop] .pf-bar nav a{background:#3a2616;border:1px solid #a47c3e;color:#f1e7b4;box-shadow:inset 0 1px 0 rgba(255,225,160,.18)}
 body[data-theme=workshop] .pf-bar nav a:hover{background:#c8362b;border-color:#e8b85a;color:#fff}
 body[data-theme=workshop] .pf-menu{background:linear-gradient(#35220f,#241508);border:2px solid #9a7a45;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,225,160,.2),0 8px 20px rgba(0,0,0,.5)}
-body[data-theme=workshop] .pf-menu button{color:#f1dfb4}
-body[data-theme=workshop] .pf-menu button kbd{background:#e6d4a2;color:#2a1b12;border:1px solid #8a6a36}
+body[data-theme=workshop] .pf-menu button{color:#f1e7b4}
+body[data-theme=workshop] .pf-menu button kbd{background:#e6dda2;color:#2a1b12;border:1px solid #8a6a36}
 body[data-theme=workshop] .pf-menu button:hover,body[data-theme=workshop] .pf-menu button:focus-visible{background:rgba(255,210,122,.18);color:#fff;outline:2px solid #ffd27a}
-body[data-theme=workshop] .pf-hint{background:#e6d4a2;color:#2a1b12;border:2px solid #8a6a36;box-shadow:0 4px 12px rgba(0,0,0,.45)}
-body[data-theme=workshop] .pf-tip{background:#efe1bc;color:#2a1b12;border:2px solid #8a6a36;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+body[data-theme=workshop] .pf-hint{background:#e6dda2;color:#2a1b12;border:2px solid #8a6a36;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+body[data-theme=workshop] .pf-tip{background:#efe8bc;color:#2a1b12;border:2px solid #8a6a36;box-shadow:0 6px 16px rgba(0,0,0,.5)}
 body[data-theme=workshop] .pf-tip b{color:#7a3f12}
 @media (max-width:760px){body[data-theme=workshop] .pf-tabs{margin-top:40px;padding:0 14px;flex-wrap:wrap}.pf-copy{margin-left:0}}
 @media (max-width:760px){body[data-theme=workshop] .pf-tabs{flex-wrap:nowrap;margin-top:38px;padding:0 12px}body[data-theme=workshop] .pf-tab{border-width:5px;padding:0 5px;font-size:11.5px;margin:0 2px 4px 0}}
@@ -447,7 +447,7 @@ body[data-theme=workshop] .pf-badges{gap:6px}
 body[data-theme=workshop] .pf-btn{cursor:pointer;padding:5px 22px;font-size:13px;letter-spacing:.07em;transition:filter .12s,transform .12s}
 body[data-theme=workshop] .pf-btn:hover,body[data-theme=workshop] .pf-btn:focus-visible{border-image:url(../ui/btn.png?v=43) 26 30 fill / 13px 16px stretch;filter:brightness(1.28) saturate(1.12) drop-shadow(0 0 5px rgba(255,210,122,.85));transform:translateY(-1px);outline:none}
 body[data-theme=workshop] .pf-btn:active{filter:brightness(.92);transform:translateY(1px)}
-body[data-theme=workshop] .pf-btn.ghost:hover,body[data-theme=workshop] .pf-btn.ghost:focus-visible{border-image:url(../ui/chip.png?v=43) 22 30 fill / 11px 15px stretch;color:#1b5a46!important;filter:brightness(1.06) saturate(1.25) drop-shadow(0 0 5px rgba(255,210,122,.9))}
+body[data-theme=workshop] .pf-btn.ghost:hover,body[data-theme=workshop] .pf-btn.ghost:focus-visible{border-image:url(../ui/chip.png?v=72) 22 30 fill / 11px 15px stretch;color:#1b5a46!important;filter:brightness(1.06) saturate(1.25) drop-shadow(0 0 5px rgba(255,210,122,.9))}
 /* tabs */
 .pf-tab{transition:background .15s,color .15s,transform .12s,filter .12s}
 .pf-tab:not(.on):hover{background:rgba(128,128,128,.18);color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
@@ -461,9 +461,9 @@ body[data-theme=workshop] .pf-tab:active{transform:translateY(1px);filter:bright
 .pf-copy:hover,.pf-copy:focus-visible{background:var(--acc);border-color:var(--acc);color:var(--btn-ink);outline:none}
 .pf-copy:active{transform:translateY(1px)}
 .pf-copy.ok{background:#2f8f5b;border-color:#2f8f5b;color:#fff}
-body[data-theme=workshop] .pf-copy{border:7px solid transparent;border-image:url(../ui/chip.png?v=43) 22 30 fill / 8px 12px stretch;background:none;color:#5a3b22;padding:1px 16px 1px 15px;font:700 12px var(--body);cursor:pointer;transition:filter .12s,transform .12s,color .12s}
+body[data-theme=workshop] .pf-copy{border:7px solid transparent;border-image:url(../ui/chip.png?v=72) 22 30 fill / 8px 12px stretch;background:none;color:#5a3b22;padding:1px 16px 1px 15px;font:700 12px var(--body);cursor:pointer;transition:filter .12s,transform .12s,color .12s}
 body[data-theme=workshop] .pf-copy:hover,body[data-theme=workshop] .pf-copy:focus-visible{background:none;color:#1b5a46;filter:brightness(1.06) saturate(1.25) drop-shadow(0 0 4px rgba(255,210,122,.9));transform:translateY(-1px)}
-body[data-theme=workshop] .pf-copy.ok{background:none;color:#1f6b45;border-image:url(../ui/chip.png?v=43) 22 30 fill / 8px 12px stretch;filter:saturate(1.3)}
+body[data-theme=workshop] .pf-copy.ok{background:none;color:#1f6b45;border-image:url(../ui/chip.png?v=72) 22 30 fill / 8px 12px stretch;filter:saturate(1.3)}
 .pf-x{cursor:pointer}
 
 /* v17 */
@@ -475,7 +475,7 @@ body[data-theme=workshop] .pf-copy.ok{background:none;color:#1f6b45;border-image
 body[data-theme=workshop] .pf-btn:hover,body[data-theme=workshop] .pf-btn:focus-visible,
 body[data-theme=workshop] .pf-btn.ghost:hover,body[data-theme=workshop] .pf-btn.ghost:focus-visible{
  border-image:url(../ui/btn-hot.png?v=43) 26 64 fill / 13px 32px stretch;filter:none;outline:none;box-shadow:none;
- color:#fff7e0!important;text-shadow:none;-webkit-text-stroke:3.2px #10291f;paint-order:stroke fill;transform:translateY(-1px)}
+ color:#fffbe0!important;text-shadow:none;-webkit-text-stroke:3.2px #10291f;paint-order:stroke fill;transform:translateY(-1px)}
 body[data-theme=workshop] .pf-btn:active,body[data-theme=workshop] .pf-btn.ghost:active{filter:none;transform:translateY(1px)}
 body[data-theme=workshop] .pf-btn{transition:transform .12s}
 /* menu icons sit on a parchment disc so they never get lost on the dark bar */
@@ -487,12 +487,12 @@ body[data-theme=workshop] .pf-btn{transition:transform .12s}
 body[data-theme=workshop] .pf-tab:not(.on):hover,body[data-theme=workshop] .pf-tab:not(.on):focus-visible,
 body[data-theme=workshop] .pf-btn.ghost:hover,body[data-theme=workshop] .pf-btn.ghost:focus-visible,
 body[data-theme=workshop] .pf-copy:hover,body[data-theme=workshop] .pf-copy:focus-visible{
- border-image:url(../ui/chip-hot.png?v=43) 57 140 fill / 11px 27px stretch;filter:none;box-shadow:none;outline:none;
+ border-image:url(../ui/chip-hot.png?v=72) 57 140 fill / 11px 27px stretch;filter:none;box-shadow:none;outline:none;
  color:#2a1a0e!important;text-shadow:none;-webkit-text-stroke:0;transform:translateY(-1px)}
 body[data-theme=workshop] .pf-tab:not(.on):hover,body[data-theme=workshop] .pf-tab:not(.on):focus-visible{border-image-width:10px 25px}
 body[data-theme=workshop] .pf-copy:hover,body[data-theme=workshop] .pf-copy:focus-visible{border-image-width:9px 22px}
 body[data-theme=workshop] .pf-tab.on:hover,body[data-theme=workshop] .pf-tab.on:focus-visible{
- border-image:url(../ui/btn-hot.png?v=43) 26 64 fill / 10px 25px stretch;filter:none;color:#fff7e0;-webkit-text-stroke:3px #10291f;paint-order:stroke fill;text-shadow:none;transform:translateY(-1px)}
+ border-image:url(../ui/btn-hot.png?v=43) 26 64 fill / 10px 25px stretch;filter:none;color:#fffbe0;-webkit-text-stroke:3px #10291f;paint-order:stroke fill;text-shadow:none;transform:translateY(-1px)}
 body[data-theme=workshop] .pf-tab:active,body[data-theme=workshop] .pf-copy:active{filter:none;transform:translateY(1px)}
 body[data-theme=workshop] .pf-copy.ok:hover{color:#1f6b45!important}
 
@@ -533,7 +533,7 @@ body[data-theme=workshop] .pf-tab:not(.on):hover,body[data-theme=workshop] .pf-t
 body[data-theme=workshop] .pf-copy:hover,body[data-theme=workshop] .pf-copy:focus-visible{border-image-width:10.9px 26.7px}
 @media (max-width:760px){
  body[data-theme=workshop] .pf-tab{height:28px;padding:0 9px}
- body[data-theme=workshop] .pf-tab:not(.on):hover,body[data-theme=workshop] .pf-tab.on:hover{border-image-width:8px 12px;border-image-slice:26 30 fill;border-image-source:url(../ui/chip.png?v=43)}
+ body[data-theme=workshop] .pf-tab:not(.on):hover,body[data-theme=workshop] .pf-tab.on:hover{border-image-width:8px 12px;border-image-slice:26 30 fill;border-image-source:url(../ui/chip.png?v=72)}
  body[data-theme=workshop] .pf-tab.on:hover{border-image-source:url(../ui/btn.png?v=43)}
 }
 
