@@ -899,3 +899,14 @@ body[data-theme=workshop] .pf-gp.on{border-color:#2f7a62;color:#2a1a0e}
 .pf-contact2 form.pf-contact input{padding:9px 12px}
 .pf-contact2 form.pf-contact textarea{flex:1 1 auto;min-height:96px;height:120px;max-height:150px;resize:none;overflow-y:auto}
 .pf-contact2 form.pf-contact .pf-btns{margin-top:12px}
+/* v65b - Send a Raven: the two cards fill most of the panel's height (a little short of it); the comment box takes the extra room and scrolls inside itself */
+.pf-body:has(.pf-contact2){overflow:hidden}
+.pf-body:has(.pf-contact2){padding-top:3%;padding-bottom:3%}
+.pf-contact2{flex:1 1 auto;height:auto;max-height:680px;grid-template-rows:minmax(0,1fr)}
+.pf-contact2 .pf-card{min-height:0}
+.pf-contact2 .pf-links{justify-content:flex-start}
+.pf-contact2 .pf-links p{margin:0 0 18px}
+.pf-contact2 form.pf-contact textarea{flex:1 1 0;height:auto;min-height:80px;max-height:none}
+@container (max-width:900px){.pf-body:has(.pf-contact2){overflow:auto}.pf-contact2{height:auto}.pf-contact2 form.pf-contact textarea{flex:none;height:160px}}
+.pf-body:has(.pf-contact2)>.pf-item{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:0}
+@container (max-width:900px){.pf-body:has(.pf-contact2)>.pf-item{flex:none}}
