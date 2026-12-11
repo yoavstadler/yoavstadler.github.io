@@ -259,7 +259,7 @@
         var ps=v.querySelector('.pf-poster');if(ps)ps.classList.remove('gone')});
       nw.querySelectorAll('iframe[data-real]').forEach(function(f){f.src=f.getAttribute('data-real');f.removeAttribute('data-real')});
       old.querySelectorAll('video:not(.pf-loop)').forEach(function(v){v.pause()});
-      nw.querySelectorAll('video.pf-loop').forEach(function(v){var q=v.play();if(q&&q.catch)q.catch(function(){})});
+      nw.querySelectorAll('video.pf-loop').forEach(function(v){v._cycled=0;v._lt=null;v.currentTime=0;var q=v.play();if(q&&q.catch)q.catch(function(){})});
       old.classList.remove('on');old.classList.add('out');
       setTimeout(function(){old.classList.remove('out')},650);
       nw.classList.add('on');
@@ -282,6 +282,8 @@
         if(r.bottom<80||r.top>innerHeight-80)return;
         if(sh.matches(':hover')||sh.contains(document.activeElement))return;
         var sl=sh.querySelectorAll('.pf-slide'),n=sl.length,c=+sh.getAttribute('data-cur'),j=c,k=0;
+        var lv=sl[c].querySelector('video.pf-loop');
+        if(lv){if(!lv._l){lv._l=1;lv.addEventListener('timeupdate',function(){if(this._lt!=null&&this.currentTime<this._lt)this._cycled=1;this._lt=this.currentTime})}if(!lv._cycled&&!lv.error)return}   /* a looping animation is shown once all the way through before the pictures move on */
         do{j=(j+1)%n;k++}while(sl[j].classList.contains('pf-vs')&&k<n);   /* the rotation shows pictures only; a video is opened by the visitor */
         if(!sl[j].classList.contains('pf-vs'))showGo(sh,j)});
     },4500);
