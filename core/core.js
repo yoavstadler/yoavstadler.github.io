@@ -182,6 +182,7 @@
     /* projects in a tab that are already within about 12% of each other get the same minimum height (the tallest one), so the sections read as equal-sized blocks; re-measured when pictures load or the window changes */
     function eqItems(body){
       var its=body.querySelectorAll('.pf-item:not(.card)');if(its.length<2)return;
+      if(body.querySelector('.pf-model')){its.forEach(function(e){e.style.minHeight=''});return}   /* 3D models: no equal heights, so the space after every model is the same */
       its.forEach(function(e){e.style.minHeight=''});var m=0;
       var lo=1e9;its.forEach(function(e){m=Math.max(m,e.offsetHeight);lo=Math.min(lo,e.offsetHeight)});
       if((m-lo)/m<=0.12)its.forEach(function(e){e.style.minHeight=m+'px'});   /* only when they are already close: a big gap would just be empty space */
