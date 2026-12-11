@@ -244,10 +244,10 @@
     sections:{
       games:{title:'Games',blurb:'Shipped mobile titles, student games and jam entries',items:games,jump:true,   /* jump: the games one after another, with their names at the top to jump to each one. carousel:true instead = one game at a time with arrows */
         tabs:[{id:'jams',name:'Game Jams',ids:['bigred','clockout']},{id:'student',name:'Student Games',ids:['bumping','warped','worldly']},{id:'shipped',name:'Shipped Games',ids:['shipped']}]},
-      docs:{title:'Documentation',blurb:'Fan GDDs and systems design logs',items:docs.slice(-1).concat(docs.slice(0,-1)),
+      docs:{title:'Documentation',jump:true,blurb:'Fan GDDs and systems design logs',items:docs.slice(-1).concat(docs.slice(0,-1)),
         tabs:[{id:'logs',name:'Systems Logs',ids:['log']},{id:'fan',name:'Fan GDDs',cards:true,intro:fanNote,ids:['hollow','hades','bg3','ghost','ori','days']}]},
-      art:{title:'3D Art',blurb:'Blender, Substance Painter and Unity',items:art},
-      about:{title:'About Me',blurb:'Character sheet, off the clock, experience and education',items:about},
+      art:{title:'3D Art',blurb:'Blender, Substance Painter and Unity',items:art,jump:true},
+      about:{title:'About Me',blurb:'Character sheet, off the clock, experience and education',items:about,jump:true},
       contact:{title:'Contact',blurb:'Email, phone, CV and a message form',items:contact}
     }
   };
