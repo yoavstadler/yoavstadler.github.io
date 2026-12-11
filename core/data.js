@@ -39,12 +39,12 @@
     return '<a class="pf-btn'+(b.g?' ghost':'')+'" href="'+b.u+'"'+(b.go?'':' target="_blank" rel="noopener"')+'>'+b.t+'</a>'}).join('')+'</div>'}
   function paras(a){return a.map(function(p){return '<p>'+p+'</p>'}).join('')}
 
-  /* card order: trailer (or placeholder) first with the facts and my contributions beside it, then the pictures, then the description.
-     Every project uses the same blocks in the same order, so the cards line up with each other. */
+  /* card order: trailer (or placeholder) first, the same size as a 3D model's main picture; under it my contributions (left) with the facts in a side column (right);
+     then the pictures, then the description. Every project uses the same blocks in the same order, so the cards line up with each other. */
   function project(o){
     var facts=o.meta;
     return badges(o.badges)+
-      '<div class="pf-top"><div class="pf-top-v">'+(o.video||soon())+'</div><div class="pf-top-s">'+meta(facts)+did(o.did)+btns(o.btns)+'</div></div>'+
+      '<div class="pf-top"><div class="pf-top-v">'+(o.video||soon())+'</div><div class="pf-top-s"><div class="pf-top-d">'+did(o.did)+btns(o.btns)+'</div>'+meta(facts)+'</div></div>'+
       (o.shots||'')+
       '<div class="pf-story'+(o.callout?' two':'')+'"><div class="pf-desc">'+paras(o.text)+'</div>'+(o.callout?callout(o.callout):'')+'</div>'}
 
@@ -140,7 +140,10 @@
     var st='',th='',fb='';
     show.forEach(function(s,i){
       var on=i?'':' on',lab=s.label||('View '+(i+1)),vid=!!(s.drive||s.html),thumb=s.thumb||s.poster||s;
-      if(s.drive||s.html){
+      if(s.gif){   /* an animated GIF shown like a picture (it rotates on like the others); until the GIF file exists the poster stands in for it */
+        var g=pic(s.gif),pp=pic(s.poster||s.gif,1600);
+        st+='<div class="pf-slide pf-gif'+on+'" style="--bg:url('+pp+')"><img '+(i?'data-src':'src')+'="'+g+'" alt="'+esc(name+' - '+lab.toLowerCase())+'" onerror="this.onerror=null;this.src=\''+pp+'\'" onload="this.classList.remove(\'broken\')"></div>';
+      }else if(s.drive||s.html){
         var h=s.drive?drv(s.drive,name+' - '+lab.toLowerCase(),s.poster):s.html,k=h.indexOf('<p class="pf-vfall">');
         st+='<div class="pf-slide pf-vs'+on+'">'+(k>-1?h.slice(0,k):h)+'</div>';
         if(k>-1)fb+=h.slice(k).replace('class="pf-vfall"','class="pf-vfall pf-sfall" data-for="'+i+'"');
@@ -161,10 +164,11 @@
   }
   var art=[
     model('robuddy','Gambling Robuddy','4a99ecf45ff34b4883b108509dc871d4','cb9b632429364e7887e51bc4db8c1895/c5891164fa6c49aa81e861f4b787f461.jpeg',['A rigged and animated casino dealer robot, made for a "Robuddy" assignment: a friendly helper robot for an alternate sitcom-era world, with a clear use and nothing scary about it.','It has five animations and is my first project textured with a full PBR workflow. Modeled in Blender, textured in Substance Painter, shown in Unity.'],
-      ['1W6D_m1CuFaYiDw4JISky-94yABsrvkZ5','158sIyJhMNqjoLj0TWYOGRoP2agA2frCq','1yoa-13cs9s20rq3tuA4GyCmqTWIQHdpO','15eZbU_WCg--bVFYTwM7NPtGH8a4v5leS',
+      [{gif:'assets/media/robuddy-anim.gif',poster:'assets/media/robuddy-poster.jpg',label:'Animation (GIF)'},'1W6D_m1CuFaYiDw4JISky-94yABsrvkZ5','158sIyJhMNqjoLj0TWYOGRoP2agA2frCq','1yoa-13cs9s20rq3tuA4GyCmqTWIQHdpO','15eZbU_WCg--bVFYTwM7NPtGH8a4v5leS',
        {drive:'10BxLUJS0wEgpqEAdm40weFFR5osxMQWA',poster:'assets/media/robuddy-poster.jpg',label:'Animation'}]),
     model('risen','The Risen','32d7c5aa69764cd2ae5448291b02e1d6','b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg',['An RTS building of an artificial sun for the Solthari, a light-worshipping faction whose magic fades as clouds cut off their mountain peak - an engineered replacement light source built to sustain their civilization.','Built to the assignment\'s faction brief (Art Nouveau and Greek-inspired, gold and crystal) with building and upgrade animations across three growth stages. Modeled and animated in Blender, textured in Substance Painter, rendered in Unity.'],
-      [{html:'<div class="pf-video"><iframe data-thumb="'+SKFB+'32d7c5aa69764cd2ae5448291b02e1d6/thumbnails/b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg" src="https://player.vimeo.com/video/1229128149?title=0&byline=0&portrait=0&playsinline=1" title="The Risen - animation preview" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'+vfall('https://vimeo.com/1229128149','Vimeo'),label:'Animation'}]),
+      [{gif:'assets/media/risen-anim.gif',poster:SKFB+'32d7c5aa69764cd2ae5448291b02e1d6/thumbnails/b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg',label:'Animation (GIF)'},
+       {html:'<div class="pf-video"><iframe data-thumb="'+SKFB+'32d7c5aa69764cd2ae5448291b02e1d6/thumbnails/b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg" src="https://player.vimeo.com/video/1229128149?title=0&byline=0&portrait=0&playsinline=1" title="The Risen - animation preview" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'+vfall('https://vimeo.com/1229128149','Vimeo'),label:'Animation'}]),
     model('artisan','Artisan\'s Desk','cc616b54e5d6402aaf18d8e93a4bf591','78f27fd078924c609d2cd77d481facbc/5a1cbd5449da4773b6aa97ac3f9a94aa.jpeg','A low-poly prop set built from a randomized assignment prompt - profession: noble jeweler. Framed as a workspace for a jeweler in service of the Medici family, crafting the ornate, poisoned jewelry the family was rumored to use against political rivals. Modeled in Blender, textured in Substance Painter, lit in Unity.',
       ['1Q-VkvNMDoxWBLQdGAaJ8nSVj1odLJYJm','1tKPLcvk_XY2K2OdVEbIR1TlQPmltQRsp']),
     model('shrine','Sukuna\'s Malevolent Shrine','4ff07e3f657f48d69266234b3b9cd504','342b1fd0d1e74ca6990cf3c566ba4d50/4ce604fec2db4a82bbdf59437e749309.jpeg','A fan reinterpretation of Sukuna\'s domain expansion from Jujutsu Kaisen - built to explore mood, silhouette, and scale rather than a 1:1 recreation. Modeled in Blender, textured in Substance Painter, lit in Unity.',
@@ -190,6 +194,15 @@
       '<div class="pf-card pf-skillc"><div><h4>Abilities</h4><div class="pf-chips"><span>Systems design</span><span>Balancing</span><span>Level design</span><span>GDD documentation</span><span>Playtesting</span><span>Retention analysis</span></div></div>'+
       '<div><h4>Equipment</h4><div class="pf-chips"><span>Unity</span><span>C#</span><span>MonoGame</span><span>Blender</span><span>Substance Painter</span><span>Photoshop</span></div></div></div>'+
       '</div>'}},
+    {id:'life',name:'Off the Clock',tag:'Side quests',render:function(){
+      /* PLACEHOLDER text and pictures - Yoav will send his own. Pictures: put the files in assets/media/ and list them in LIFE below (path + caption). */
+      var LIFE=[['','Placeholder - a hobby'],['','Placeholder - somewhere I\'ve been'],['','Placeholder - something I make'],['','Placeholder - with friends']];
+      return '<div class="pf-life"><div class="pf-card pf-lifet">'+
+      '<p class="lead">[Placeholder] A short line about who I am when I\'m not designing games.</p>'+
+      '<p>[Placeholder] What I do in my free time - hobbies, sports, things I make or collect.</p>'+
+      '<p>[Placeholder] Where I\'m from, where I live now, and a fun fact or two.</p>'+
+      '<p>[Placeholder] The games, books or shows that shaped how I think about design.</p></div>'+
+      '<div class="pf-lifep">'+LIFE.map(function(x){return '<figure><div class="pf-mf'+(x[0]?'':' ph')+'">'+(x[0]?'<img src="'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy">':'<span>Photo</span>')+'</div><figcaption>'+esc(x[1])+'</figcaption></figure>'}).join('')+'</div></div>'}},
     {id:'journey',name:'Experience',tag:'Quest log',render:function(){
       return badges(['AppCentral','Mar 2023 - Jul 2024'])+'<h3>Product Manager &amp; Game Designer</h3>'+
       '<p>That philosophy started taking shape at AppCentral:</p>'+
@@ -224,14 +237,14 @@
   window.PF_DATA={
     cv:CV,
     sections:{
-      games:{title:'Games',blurb:'Shipped mobile titles, student games and jam entries',items:games,
+      games:{title:'Games',blurb:'Shipped mobile titles, student games and jam entries',items:games,carousel:true,   /* carousel: one game at a time inside a tab, with arrows and the game names (false = the games one after another) */
         tabs:[{id:'jams',name:'Game Jams',ids:['bigred','clockout']},{id:'student',name:'Student Games',ids:['bumping','warped','worldly']},{id:'shipped',name:'Shipped Games',ids:['shipped']}],
         more:[{t:'Shipped Games page',u:'https://yoavstadler.weebly.com/shipped-games.html'},{t:'Student Games page',u:'https://yoavstadler.weebly.com/student-games.html'},{t:'Game Jams page',u:'https://yoavstadler.weebly.com/game-jams.html'}]},
       docs:{title:'Documentation',blurb:'Fan GDDs and systems design logs',items:docs.slice(-1).concat(docs.slice(0,-1)),
         tabs:[{id:'logs',name:'Systems Logs',ids:['log']},{id:'fan',name:'Fan GDDs',cards:true,intro:fanNote,ids:['hollow','hades','bg3','ghost','ori','days']}],
         more:[{t:'Fan GDD page',u:'https://yoavstadler.weebly.com/fan-gdd-series.html'},{t:'Systems Documentation page',u:'https://yoavstadler.weebly.com/system-documents.html'}]},
       art:{title:'3D Art',blurb:'Blender, Substance Painter and Unity',items:art,more:[{t:'3D Art page',u:'https://yoavstadler.weebly.com/3d-art.html'}]},
-      about:{title:'About Me',blurb:'Character sheet, experience and education',items:about,more:[{t:'Classic site',u:'https://yoavstadler.weebly.com'}]},
+      about:{title:'About Me',blurb:'Character sheet, off the clock, experience and education',items:about,more:[{t:'Classic site',u:'https://yoavstadler.weebly.com'}]},
       contact:{title:'Contact',blurb:'Email, phone, CV and a message form',items:contact,more:[{t:'Contact page',u:'https://yoavstadler.weebly.com/contact.html'}]}
     }
   };
