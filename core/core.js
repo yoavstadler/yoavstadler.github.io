@@ -106,18 +106,20 @@
     reel.style.left=(R.x/16)+'%';reel.style.top=(R.y/9)+'%';reel.style.width=(R.w/16)+'%';reel.style.height=(R.h/9)+'%';
     if(R.tf){reel.style.transform=R.tf}
     if(R.r){reel.style.borderRadius=R.r}
+    /* R.pos = which part of the video stays in view when the frame crops it (CSS object-position); cfg.reelSilent = the reel has no sound, so no sound button */
     reel.innerHTML='<div class="pf-ph"><div><strong>Highlight reel</strong><small>drop your video in assets/reel.mp4</small></div></div>';
     var vid=document.createElement('video');
     vid.muted=true;vid.defaultMuted=true;vid.loop=true;vid.autoplay=true;vid.playsInline=true;vid.preload='auto';vid.setAttribute('playsinline','');vid.setAttribute('muted','');
     vid.poster=cfg.reelPoster||'assets/reel-poster.jpg';
     vid.src=cfg.reelSrc||'assets/reel.mp4';
+    if(R.pos){vid.style.objectPosition=R.pos}
     vid.addEventListener('loadeddata',function(){reel.classList.add('live')});
     vid.addEventListener('error',function(){reel.classList.remove('live')});
     reel.insertBefore(vid,reel.firstChild);
     var snd=h('button','pf-snd','<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg>');
     snd.type='button';snd.setAttribute('aria-label','Toggle sound');
     snd.onclick=function(e){e.stopPropagation();vid.muted=!vid.muted;snd.classList.toggle('unmuted',!vid.muted)};
-    reel.appendChild(snd);
+    if(!cfg.reelSilent)reel.appendChild(snd);
     stage.appendChild(reel);
     var pp=vid.play();if(pp&&pp.catch)pp.catch(function(){});
 
