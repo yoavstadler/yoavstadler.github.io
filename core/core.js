@@ -280,13 +280,14 @@
       over.querySelectorAll('.pf-show[data-auto="1"]').forEach(function(sh){
         var r=sh.getBoundingClientRect();
         if(r.bottom<80||r.top>innerHeight-80)return;
-        if(sh.matches(':hover')||sh.contains(document.activeElement))return;
         var sl=sh.querySelectorAll('.pf-slide'),n=sl.length,c=+sh.getAttribute('data-cur'),j=c,k=0;
         var lv=sl[c].querySelector('video.pf-loop');
         if(lv){if(!lv._l){lv._l=1;lv.addEventListener('timeupdate',function(){if(this._lt!=null&&this.currentTime<this._lt)this._cycled=1;this._lt=this.currentTime})}if(!lv._cycled&&!lv.error)return}   /* a looping animation is shown once all the way through before the pictures move on */
         do{j=(j+1)%n;k++}while(sl[j].classList.contains('pf-vs')&&k<n);   /* the rotation shows pictures only; a video is opened by the visitor */
         if(!sl[j].classList.contains('pf-vs'))showGo(sh,j)});
     },4500);
+    /* hovering or moving the mouse never pauses a slideshow; only pressing something inside it (arrows, thumbs, a video or 3D viewer) does */
+    ['pointerdown','keydown'].forEach(function(t){document.addEventListener(t,function(e){var sh=e.target.closest&&e.target.closest('.pf-show');if(sh)sh.setAttribute('data-auto','0')},true)});
     function open(sec,id){
       if(!D[sec])return;
       if(!cur||cur.sec!==sec){
