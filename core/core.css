@@ -63,6 +63,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .pf-reel{position:absolute;overflow:hidden;background:#05070a;z-index:3;box-shadow:0 0 0 2px var(--acc),0 14px 40px rgba(0,0,0,.6)}
 .pf-reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .pf-reel.live video{opacity:1}
+.pf-under{display:none}   /* bottom layer: desktop only (shown in the min-width:761px block) */
 .pf-reel.live .pf-ph{opacity:0;pointer-events:none}
 .pf-ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#d9ceb2;transition:opacity .6s;
   background:radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.1),transparent 60%),linear-gradient(120deg,#101722,#1b1426 40%,#102123 70%,#161019);background-size:100% 100%,300% 300%;animation:phshift 14s ease-in-out infinite alternate}
@@ -270,6 +271,12 @@ body[data-theme=workshop]{--edge:#150e09;--pbg:#eae1b0;--ink:#2e2015;--ink2:#6a5
 .pf-reel.rect{box-shadow:0 0 0 1px #0b0d12}
 .pf-reel.rect:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 22px 7px rgba(6,8,12,.72)}
 .pf-reel.rect .pf-snd{z-index:3}
+.pf-reel.layered:after{display:none}
+.pf-reel video.pf-blur{display:none}
+@media (min-width:761px){
+  .pf-reel.blurfill video.pf-blur{display:block;inset:-15%;width:130%;height:130%;object-fit:cover;filter:blur(12px) brightness(.55) saturate(1.15)}
+  .pf-reel.blurfill video:not(.pf-blur){inset:auto;left:calc((1 - var(--inner,1))*50%);top:50%;width:calc(var(--inner,1)*100%);height:auto;aspect-ratio:16/9;transform:translateY(-50%);object-fit:cover;box-shadow:0 0 18px 4px rgba(0,0,0,.45)}
+}   /* with an underlay (bottom layer) the inner shadow would darken that art in the gaps */
 .hot.cut,.hot.cut:hover,.hot.cut:focus-visible,.hot.cut.on,.hot.cut.peek,.pf-stage.spot .hot.cut:not(.on){filter:none}
 .hot.cut .ring{opacity:0;transition:opacity .16s ease-out}
 .hot.cut:hover .ring,.hot.cut:focus-visible .ring,.hot.cut.on .ring,.hot.cut.peek .ring{opacity:1}
@@ -285,6 +292,7 @@ body[data-theme=workshop] .hot.cut .wtag rect{fill:#ffd27a;fill-opacity:0;stroke
 body[data-theme=workshop] .hot.cut:hover .wtag rect,body[data-theme=workshop] .hot.cut:focus-visible .wtag rect,body[data-theme=workshop] .hot.cut.on .wtag rect,body[data-theme=workshop] .hot.cut.peek .wtag rect{fill:#ffd27a;fill-opacity:.3}
 body[data-theme=workshop] .hot.cut .wtag text{font-size:12px;fill:#3a2616}
 @media (min-width:761px){
+  .pf-under{display:block;position:absolute;z-index:0;pointer-events:none;background:center/100% 100% no-repeat}
   .pf-stage.behind .pf-reel{z-index:1}
   .pf-stage.behind .pf-svg{z-index:2;pointer-events:none}
   .pf-stage.behind .hot{pointer-events:all}
