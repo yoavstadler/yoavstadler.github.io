@@ -6,7 +6,12 @@
    To swap art: replace the WebP files in art3/ (same canvas position) and adjust the numbers here. */
 PF.init({
   theme:'workshop',
-  reel:{x:577.3,y:310.9,w:452.8,h:254.6,shape:'rect'},   /* = the transparent 16:9 window in plate.webp (Dec 12: the frame's cutout was narrowed to the reel's 16:9 shape and the strips above and below painted with the screen background from Yoav's master image) */
+  /* THREE LAYERS (Yoav, Dec 12) - keep this order:
+     BOTTOM = underlay: art3/screen-under.webp, the screen background from Yoav's master landing image (kept in the project files as portfolio/art/workshop-master-landing, 2752x1536, scaled to plate size 2576x1438), cut a little larger than the frame opening
+     MIDDLE = reel: the highlight reel video, whole (fit:'contain'), transparent around it, so any video shape shows the bottom layer in the gaps, never black
+     TOP    = art3/plate.webp: the room with the frame's cutout (see-through where the screen is) */
+  underlay:{src:'art3/screen-under.webp?v=1',x:569.8,y:283.3,w:467.8,h:310.2},
+  reel:{x:577.3,y:290.8,w:452.8,h:295.2,shape:'rect',fit:'contain',bg:'transparent'},   /* = the transparent frame interior of plate.webp */
   reelSilent:true,   /* the reel has no audio track, so no sound button */
   reelBehind:true,   /* the video plays UNDER the room image, visible through its transparent frame */
   hint:'Click any object &middot; or press 1-5',
@@ -35,7 +40,7 @@ PF.init({
 
     /* 1 - the room (transparent frame interior: the highlight reel plays behind it) */
     var bg=el('image',{x:OX,y:0,width:1024*K,height:900,preserveAspectRatio:'none','pointer-events':'none'},svg);
-    bg.setAttribute('href','art3/plate.webp?v=91');
+    bg.setAttribute('href','art3/plate.webp?v=92');
 
     /* 2 - cut-out objects as clickable layers */
     function object(key,name,hit,label){
