@@ -45,9 +45,9 @@
   /* card order: trailer (or placeholder) first, the same size as a 3D model's main picture; under it my contributions (left) with the facts in a side column (right);
      then the pictures, then the description. Every project uses the same blocks in the same order, so the cards line up with each other. */
   function project(o){
-    /* Team goes last at full width; if the rest is an odd count, Role takes a full row so Duration ends up on the right */
+    /* Same grid on every game: Type | School/Jam, Role (full row), Engine | Duration, Team (full row) */
     var facts=o.meta.filter(function(m){return m[0]!=='Team'}).map(function(m){return m.slice()}),team=o.meta.filter(function(m){return m[0]==='Team'})[0];
-    if(team&&facts.length%2)facts.forEach(function(m){if(m[0]==='Role')m[2]=1});
+    facts.forEach(function(m){if(m[0]==='Role')m[2]=1});
     if(team)facts.push([team[0],team[1],1]);
     return badges(o.badges)+
       '<div class="pf-top"><div class="pf-top-v">'+(o.video||soon())+'</div><div class="pf-top-s"><div class="pf-top-d">'+did(o.did)+btns(o.btns)+'</div>'+meta(facts)+'</div></div>'+
@@ -69,14 +69,14 @@
   var games=[
     {id:'bigred',name:'Big Red, Little Red',tag:'Jam',render:function(){return project({
       badges:['Game jam - Mini Jame Gam #59','Trailer','Play in browser'],
-      meta:[['Type','Game jam'],['Role','Systems Designer, Programmer & 3D Artist'],['Team',[['Pauline Leites'],['Johnathan Streit'],['Thor Deceuninck']]],['Engine','Unity'],['Duration','2 days']],
+      meta:[['Type','Game jam'],['Jam','Mini Jame Gam #59'],['Role','Systems Designer, Programmer & 3D Artist'],['Team',[['Pauline Leites'],['Johnathan Streit'],['Thor Deceuninck']]],['Engine','Unity'],['Duration','2 days']],
       shots:media([['1OUhREg6VNhH-YxSNvaEImn_hG0-3emX6','Enemy waves ramping up'],['1G99_ngCOning-J6H5561b0wFGgvAKZ2x',"Player's upgrade pool"],['assets/media/brlr-wave-chart.jpg','Wave difficulty curve','https://drive.google.com/file/d/17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy/view','Read the doc &rarr;']],'Big Red, Little Red','feature'),video:mp4('assets/media/bigred-trailer.mp4','Big Red, Little Red trailer','assets/media/bigred-poster.jpg'),
       text:['A 2-player local co-op action game. Little Red shoots and throws grenades, Big Red dashes and pushes enemies (and Little Red) around, and together they hold off escalating enemy waves.'],
       did:['Designed the core systems','Balanced each player\'s upgrade pool','Designed, balanced and programmed the enemies and the wave-difficulty curve','Programmed Little Red end to end'],
       btns:[{t:'Play on itch.io &rarr;',u:'https://yoavstad.itch.io/big-red-little-red'},{t:'Read the Systems Design Log &rarr;',u:'#docs/log',g:1,go:1}]})}},
     {id:'clockout',name:'Clock Out',tag:'Jam',render:function(){return project({
       badges:['Game jam - The Game Design','Trailer','Play in browser'],
-      meta:[['Type','University game jam'],['Role','Game & Systems Designer'],['Team',[['Tijmen De Clercq'],['Dylan Bouckaert']]],['Engine','Unity'],['Duration','1.5 days']],
+      meta:[['Type','University game jam'],['Jam','The Game Design'],['Role','Game & Systems Designer'],['Team',[['Tijmen De Clercq'],['Dylan Bouckaert']]],['Engine','Unity'],['Duration','1.5 days']],
       shots:media([['1G4t1JqdsiA7ZnaL_0bhseZE0zYtRmSjH','Desk-calling'],['1hZnFNcZu5MiAHKRJ-cT03ds6ybDZtwQV','The Manager & phone-hand'],['assets/media/clockout-steal.gif','Stealing the door code'],['19L14RBBqT0zNP-FgrY_BuAr7APd0uto6','Level layout']],'Clock Out'),video:yt('Fz5CbVEgtMs','Clock Out trailer'),
       text:['A top-down stealth puzzle game. You\'re sneaking out of the office early using the one tool on your desk nobody suspects: an old rotary phone.','Dial a desk, make it ring, and watch coworkers walk over to answer it, clearing your path. Made with tijmenDC and bronzenkid.'],
       did:['Designed the desk-calling mechanic','Designed and balanced the Manager, who calls every 30 seconds to micromanage and comes for you if you don\'t answer','Designed the phone-hand, used to answer the Manager and hang up a wrong dial','Designed and balanced the level layout'],
