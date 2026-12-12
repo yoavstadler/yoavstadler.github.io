@@ -6,7 +6,7 @@
    To swap art: replace the WebP files in art3/ (same canvas position) and adjust the numbers here. */
 PF.init({
   theme:'workshop',
-  reel:{x:577.3,y:290.8,w:452.8,h:295.2,shape:'rect',fit:'contain',bg:'#282d34'},   /* = the transparent frame interior of plate.webp. The frame (about 1.53:1) is narrower than the 16:9 reel: the whole video shows, and the thin gaps above and below are the same dark slate as the frame's painted inner edge (sampled from it, Yoav's pick) */
+  reel:{x:577.3,y:290.8,w:452.8,h:295.2,shape:'rect',fit:'contain',bg:'#2e3237'},   /* = the transparent frame interior of plate.webp. The frame (about 1.53:1) is narrower than the 16:9 reel: the whole video shows, and the thin gaps above and below are the same dark slate as the frame's painted inner edge (set so it renders the same as that edge, Yoav's pick) */
   reelSilent:true,   /* the reel has no audio track, so no sound button */
   reelBehind:true,   /* the video plays UNDER the room image, visible through its transparent frame */
   hint:'Click any object &middot; or press 1-5',
