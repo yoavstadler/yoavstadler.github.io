@@ -200,14 +200,18 @@
       '<div><h4>Equipment</h4><div class="pf-chips"><span>Unity</span><span>C#</span><span>MonoGame</span><span>Blender</span><span>Substance Painter</span><span>Photoshop</span></div></div></div>'+
       '</div>'}},
     {id:'life',name:'Off the Clock',tag:'Side quests',render:function(){
-      /* Text is still PLACEHOLDER until Yoav sends his. Pictures: files in assets/life/, listed in LIFE below (path, caption, optional object-position). */
-      var LIFE=[['assets/life/barca.jpg','Barça match night'],['assets/life/hanukkah.jpg','Hanukkah with friends','50% 30%'],['assets/life/hotpot.jpg','Hotpot night'],['assets/life/road-trip.jpg','Road trip crew'],['assets/life/night-out.jpg','Night out'],['assets/life/blur.jpg','A night to remember, blurry']];
-      return '<div class="pf-life"><div class="pf-card pf-lifet">'+
-      '<p class="lead">[Placeholder] A short line about who I am when I\'m not designing games.</p>'+
-      '<p>[Placeholder] What I do in my free time - hobbies, sports, things I make or collect.</p>'+
-      '<p>[Placeholder] Where I\'m from, where I live now, and a fun fact or two.</p>'+
-      '<p>[Placeholder] The games, books or shows that shaped how I think about design.</p></div>'+
-      '<div class="pf-lifep">'+LIFE.map(function(x){return '<figure><div class="pf-mf'+(x[0]?'':' ph')+'">'+(x[0]?'<img src="'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy"'+(x[2]?' style="object-position:'+x[2]+'"':'')+'>':'<span>Photo</span>')+'</div><figcaption>'+esc(x[1])+'</figcaption></figure>'}).join('')+'</div></div>'}},
+      /* Sections of text + photos. Text is still PLACEHOLDER until Yoav sends his.
+         Photos: [file in assets/life/, caption, width/height ratio]. Shown uncropped at their real ratio.
+         lay: 'right' = photos right of text, 'left' = photos left of text, 'wide' = photo row under the text. */
+      var S=[
+        {lay:'right',text:['[Placeholder] A short line about who I am when I\'m not designing games.','[Placeholder] Football, Barça, match nights.'],photos:[['assets/life/barca.jpg','Barça match night',4/3]]},
+        {lay:'left',text:['[Placeholder] Friends, traditions and the people I spend my time with.'],photos:[['assets/life/hanukkah.jpg','Hanukkah with friends',3/4],['assets/life/road-trip.jpg','Road trip crew',4/3]]},
+        {lay:'right',text:['[Placeholder] Food, places I\'ve been, things I like to try.'],photos:[['assets/life/hotpot.jpg','Hotpot night',16/9]]},
+        {lay:'wide',text:['[Placeholder] Nights out and the stories that come with them.'],photos:[['assets/life/night-out.jpg','Night out',4/3],['assets/life/blur.jpg','A night to remember, blurry',4/3]]}];
+      function pics(ps){return '<div class="pf-lrow">'+ps.map(function(x){return '<figure style="flex:'+x[2].toFixed(3)+' 1 0"><img src="'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy" style="aspect-ratio:'+x[2].toFixed(4)+'">'+(x[1]?'<figcaption>'+esc(x[1])+'</figcaption>':'')+'</figure>'}).join('')+'</div>'}
+      return '<div class="pf-life2">'+S.map(function(s,k){
+        var t='<div class="pf-ltxt">'+s.text.map(function(p,n){return '<p'+(k===0&&n===0?' class="lead"':'')+'>'+p+'</p>'}).join('')+'</div>';
+        return '<section class="pf-lsec pf-l-'+s.lay+'">'+(s.lay==='left'?pics(s.photos)+t:t+pics(s.photos))+'</section>'}).join('')+'</div>'}},
     {id:'journey',name:'Experience',tag:'Quest log',render:function(){
       return badges(['AppCentral','Mar 2023 - Jul 2024'])+'<h3>Product Manager &amp; Game Designer</h3>'+
       '<p>That philosophy started taking shape at AppCentral:</p>'+
