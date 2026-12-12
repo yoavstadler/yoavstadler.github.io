@@ -123,7 +123,7 @@
     snd.onclick=function(e){e.stopPropagation();vid.muted=!vid.muted;snd.classList.toggle('unmuted',!vid.muted)};
     if(!cfg.reelSilent)reel.appendChild(snd);
     /* cfg.underlay = the BOTTOM layer {src,x,y,w,h} (same units as reel): a picture behind the video, so whatever shape the video has, the gaps show art, not black. Layers: underlay (bottom) - reel video (middle) - room art with its cutout (top) */
-    if(cfg.underlay){var U=cfg.underlay,un=h('div','pf-under');un.style.left=(U.x/16)+'%';un.style.top=(U.y/9)+'%';un.style.width=(U.w/16)+'%';un.style.height=(U.h/9)+'%';un.style.backgroundImage='url('+U.src+')';stage.appendChild(un)}
+    if(cfg.underlay){var U=cfg.underlay,un=h('div','pf-under');un.style.left=(U.x/16)+'%';un.style.top=(U.y/9)+'%';un.style.width=(U.w/16)+'%';un.style.height=(U.h/9)+'%';un.style.backgroundImage='url('+U.src+')';stage.appendChild(un);reel.classList.add('layered')}
     stage.appendChild(reel);
     var pp=vid.play();if(pp&&pp.catch)pp.catch(function(){});
 
