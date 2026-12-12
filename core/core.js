@@ -2,6 +2,8 @@
    A concept page calls PF.init({theme, reel, flavor, draw}). The engine builds the stage, the highlight reel,
    the quick menu, the in-place single-scroll panels (deep links like #games/clockout) and parallax. */
 (function(){
+  /* can this browser draw 3D (WebGL with the graphics card)? Sketchfab shows an error when it can't */
+  function glOK(){try{var c=document.createElement('canvas'),o={failIfMajorPerformanceCaveat:true};return !!(window.WebGLRenderingContext&&(c.getContext('webgl2',o)||c.getContext('webgl',o)))}catch(e){return false}}
   var NS='http://www.w3.org/2000/svg',KEYS=['games','docs','art','about','contact'];
   var seed=5;
   function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
@@ -341,6 +343,9 @@
         sh.setAttribute('data-auto','0');   /* the visitor took over: stop rotating by itself */
         showGo(sh,sa.classList.contains('pf-st')?+sa.getAttribute('data-i'):c+(sa.classList.contains('next')?1:-1));return}
       var lz=e.target.closest('.pf-lazy');
+      if(lz&&/sketchfab/.test(lz.getAttribute('data-src'))&&!glOK()){   /* this browser can't run the 3D viewer (WebGL off or blocked): say so and link to Sketchfab instead of showing its error */
+        var uid=(lz.getAttribute('data-src').match(/models\/(\w+)/)||[])[1],nb=document.createElement('div');nb.className=lz.className+' pf-nogl';nb.style.backgroundImage=lz.style.backgroundImage;
+        nb.innerHTML='<span>3D viewing is turned off in this browser.<a href="https://sketchfab.com/3d-models/'+uid+'" target="_blank" rel="noopener">Open the model on Sketchfab &rarr;</a></span>';lz.replaceWith(nb);return}
       if(lz){var fr=document.createElement('iframe');if(lz.parentNode&&lz.parentNode.classList)lz.parentNode.classList.add('played');fr.className=lz.className.replace(/\bpf-lazy\b/,'').trim();
         var s=lz.getAttribute('data-src');
         if(/youtube|vimeo/.test(s)&&!/autoplay/.test(s))s+=(s.indexOf('?')>-1?'&':'?')+'autoplay=1';
