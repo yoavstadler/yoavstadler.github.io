@@ -200,14 +200,14 @@
       '<div><h4>Equipment</h4><div class="pf-chips"><span>Unity</span><span>C#</span><span>MonoGame</span><span>Blender</span><span>Substance Painter</span><span>Photoshop</span></div></div></div>'+
       '</div>'}},
     {id:'life',name:'Off the Clock',tag:'Side quests',render:function(){
-      /* PLACEHOLDER text and pictures - Yoav will send his own. Pictures: put the files in assets/media/ and list them in LIFE below (path + caption). */
-      var LIFE=[['','Placeholder - a hobby'],['','Placeholder - somewhere I\'ve been'],['','Placeholder - something I make'],['','Placeholder - with friends']];
+      /* Text is still PLACEHOLDER until Yoav sends his. Pictures: files in assets/life/, listed in LIFE below (path, caption, optional object-position). */
+      var LIFE=[['assets/life/barca.jpg','Barça match night'],['assets/life/hanukkah.jpg','Hanukkah with friends','50% 30%'],['assets/life/hotpot.jpg','Hotpot night'],['assets/life/road-trip.jpg','Road trip crew'],['assets/life/night-out.jpg','Night out'],['assets/life/blur.jpg','A night to remember, blurry']];
       return '<div class="pf-life"><div class="pf-card pf-lifet">'+
       '<p class="lead">[Placeholder] A short line about who I am when I\'m not designing games.</p>'+
       '<p>[Placeholder] What I do in my free time - hobbies, sports, things I make or collect.</p>'+
       '<p>[Placeholder] Where I\'m from, where I live now, and a fun fact or two.</p>'+
       '<p>[Placeholder] The games, books or shows that shaped how I think about design.</p></div>'+
-      '<div class="pf-lifep">'+LIFE.map(function(x){return '<figure><div class="pf-mf'+(x[0]?'':' ph')+'">'+(x[0]?'<img src="'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy">':'<span>Photo</span>')+'</div><figcaption>'+esc(x[1])+'</figcaption></figure>'}).join('')+'</div></div>'}},
+      '<div class="pf-lifep">'+LIFE.map(function(x){return '<figure><div class="pf-mf'+(x[0]?'':' ph')+'">'+(x[0]?'<img src="'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy"'+(x[2]?' style="object-position:'+x[2]+'"':'')+'>':'<span>Photo</span>')+'</div><figcaption>'+esc(x[1])+'</figcaption></figure>'}).join('')+'</div></div>'}},
     {id:'journey',name:'Experience',tag:'Quest log',render:function(){
       return badges(['AppCentral','Mar 2023 - Jul 2024'])+'<h3>Product Manager &amp; Game Designer</h3>'+
       '<p>That philosophy started taking shape at AppCentral:</p>'+
