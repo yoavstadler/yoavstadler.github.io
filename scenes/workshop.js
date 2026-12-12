@@ -40,7 +40,7 @@ PF.init({
 
     /* 1 - the room (transparent frame interior: the highlight reel plays behind it) */
     var bg=el('image',{x:OX,y:0,width:1024*K,height:900,preserveAspectRatio:'none','pointer-events':'none'},svg);
-    bg.setAttribute('href','art3/plate.webp?v=92');
+    bg.setAttribute('href','art3/plate.webp?v=97');
 
     /* 2 - cut-out objects as clickable layers */
     function object(key,name,hit,label){
