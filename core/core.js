@@ -18,7 +18,7 @@
 
     var skip=h('a','pf-skip','Skip to sections');skip.href='#pf-menu';skip.onclick=function(e){e.preventDefault();var b=document.querySelector('.pf-menu button');if(b)b.focus()};root.appendChild(skip);
     /* top bar */
-    var bar=h('div','pf-bar','<b><a class="pf-home" href="#" title="Back to the workshop">Yoav Stadler<span>Game &middot; Systems Designer</span></a></b><nav><a href="'+window.PF_DATA.cv+'" target="_blank" rel="noopener">CV</a><a href="https://yoavstadler.weebly.com">Classic site</a></nav>');
+    var bar=h('div','pf-bar','<b><a class="pf-home" href="#" title="Back to the workshop">Yoav Stadler<span>Game &middot; Systems Designer</span></a></b><nav><a href="'+window.PF_DATA.cv+'" target="_blank" rel="noopener">CV</a><a href="https://yoavstadler.weebly.com" rel="nofollow">Classic site</a></nav>');
     root.appendChild(bar);
     bar.querySelector('.pf-home').addEventListener('click',function(e){e.preventDefault();setHash('')});   /* the name in the top line goes back to the workshop (closes any open section) */
 
