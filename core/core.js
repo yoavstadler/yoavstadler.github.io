@@ -106,12 +106,13 @@
     reel.style.left=(R.x/16)+'%';reel.style.top=(R.y/9)+'%';reel.style.width=(R.w/16)+'%';reel.style.height=(R.h/9)+'%';
     if(R.tf){reel.style.transform=R.tf}
     if(R.r){reel.style.borderRadius=R.r}
-    /* R.pos = which part of the video stays in view when the frame crops it (CSS object-position); cfg.reelSilent = the reel has no sound, so no sound button */
+    /* R.fit = 'contain' shows the whole video (no cropping) inside a frame of another shape; R.pos = which part stays in view when it does crop (CSS object-position); cfg.reelSilent = the reel has no sound, so no sound button */
     reel.innerHTML='<div class="pf-ph"><div><strong>Highlight reel</strong><small>drop your video in assets/reel.mp4</small></div></div>';
     var vid=document.createElement('video');
     vid.muted=true;vid.defaultMuted=true;vid.loop=true;vid.autoplay=true;vid.playsInline=true;vid.preload='auto';vid.setAttribute('playsinline','');vid.setAttribute('muted','');
     vid.poster=cfg.reelPoster||'assets/reel-poster.jpg';
     vid.src=cfg.reelSrc||'assets/reel.mp4';
+    if(R.fit){vid.style.objectFit=R.fit}
     if(R.pos){vid.style.objectPosition=R.pos}
     vid.addEventListener('loadeddata',function(){reel.classList.add('live')});
     vid.addEventListener('error',function(){reel.classList.remove('live')});
