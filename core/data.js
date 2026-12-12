@@ -205,8 +205,9 @@
          lay: 'right' = photos right of text, 'left' = photos left of text, 'wide' = photo row under the text. */
       var S=[
         {lay:'right',text:['[Placeholder] A short line about who I am when I\'m not designing games.','[Placeholder] Football, Barça, match nights.'],photos:[['assets/life/barca.jpg','Barça match night',4/3]]},
-        {lay:'left',text:['[Placeholder] Friends, traditions and the people I spend my time with.'],photos:[['assets/life/hanukkah.jpg','Hanukkah with friends',3/4],['assets/life/road-trip.jpg','Road trip crew',4/3]]},
-        {lay:'right',text:['[Placeholder] Food, places I\'ve been, things I like to try.'],photos:[['assets/life/hotpot.jpg','Hotpot night',16/9]]},
+        {lay:'left',text:['[Placeholder] Game events and talking shop with people from the industry.'],photos:[['assets/life/game-event.jpg','At a game industry event',933/1400]]},
+        {lay:'right',text:['[Placeholder] Friends, traditions and the people I spend my time with.'],photos:[['assets/life/hanukkah.jpg','Hanukkah with friends',3/4],['assets/life/road-trip.jpg','Road trip crew',4/3]]},
+        {lay:'left',text:['[Placeholder] Food, places I\'ve been, things I like to try.'],photos:[['assets/life/hotpot.jpg','Hotpot night',16/9]]},
         {lay:'wide',text:['[Placeholder] Nights out and the stories that come with them.'],photos:[['assets/life/night-out.jpg','Night out',4/3],['assets/life/blur.jpg','A night to remember, blurry',4/3]]}];
       function pics(ps){return '<div class="pf-lrow">'+ps.map(function(x){return '<figure style="flex:'+x[2].toFixed(3)+' 1 0"><img src="'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy" style="aspect-ratio:'+x[2].toFixed(4)+'">'+(x[1]?'<figcaption>'+esc(x[1])+'</figcaption>':'')+'</figure>'}).join('')+'</div>'}
       return '<div class="pf-life2">'+S.map(function(s,k){
