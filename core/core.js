@@ -117,7 +117,9 @@
     if(R.pos){vid.style.objectPosition=R.pos}
     vid.addEventListener('loadeddata',function(){reel.classList.add('live')});
     vid.addEventListener('error',function(){reel.classList.remove('live')});
-    reel.insertBefore(vid,reel.firstChild);
+    /* R.edge = a mask picture (white = video shows) that gives the video's top and bottom a rough, hand-drawn edge, with a thin ink line along it (desktop only) */
+    if(R.edge){var vw=h('div','pf-vwrap');vid.style.webkitMaskImage=vid.style.maskImage='url('+R.edge+')';vw.appendChild(vid);reel.insertBefore(vw,reel.firstChild)}
+    else reel.insertBefore(vid,reel.firstChild);
     var snd=h('button','pf-snd','<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg>');
     snd.type='button';snd.setAttribute('aria-label','Toggle sound');
     snd.onclick=function(e){e.stopPropagation();vid.muted=!vid.muted;snd.classList.toggle('unmuted',!vid.muted)};
