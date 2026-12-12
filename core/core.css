@@ -998,3 +998,4 @@ body[data-theme=workshop] .pf-btn{letter-spacing:.02em}
 .pf-l-wide .pf-ltxt{max-width:none;margin:0}
 .pf-ltxt b{font-weight:700;color:var(--ink)}
 .pf-life2 .pf-ltxt .lead{font-size:18px}
+.pf-life2 .pf-ltxt .lead{margin-bottom:18px}
