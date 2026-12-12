@@ -9,10 +9,9 @@ PF.init({
   /* THREE LAYERS (Yoav, Dec 12) - keep this order:
      BOTTOM = underlay: art3/screen-under.webp, the screen background from Yoav's master landing image (kept in the project files as portfolio/art/workshop-master-landing, 2752x1536, scaled to plate size 2576x1438), cut a little larger than the frame opening
      MIDDLE = reel: the highlight reel video, whole (fit:'contain'), transparent around it, so any video shape shows the bottom layer in the gaps, never black
-     (MIDDLE detail: edge = art3/reel-edge-mask.png gives the video's top and bottom a rough stone-like edge with an ink line; remove edge:... to go back to straight edges)
      TOP    = art3/plate.webp: the room with the frame's cutout (see-through where the screen is) */
   underlay:{src:'art3/screen-under.webp?v=1',x:569.8,y:283.3,w:467.8,h:310.2},
-  reel:{x:577.3,y:290.8,w:452.8,h:295.2,shape:'rect',fit:'contain',bg:'transparent',edge:'art3/reel-edge-mask.png?v=1'},   /* = the transparent frame interior of plate.webp */
+  reel:{x:577.3,y:290.8,w:452.8,h:295.2,shape:'rect',fit:'contain',bg:'transparent'},   /* = the transparent frame interior of plate.webp */
   reelSilent:true,   /* the reel has no audio track, so no sound button */
   reelBehind:true,   /* the video plays UNDER the room image, visible through its transparent frame */
   hint:'Click any object &middot; or press 1-5',
