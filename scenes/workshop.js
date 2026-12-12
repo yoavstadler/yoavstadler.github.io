@@ -11,7 +11,7 @@ PF.init({
      MIDDLE = reel: the highlight reel video, whole (fit:'contain'), transparent around it, so any video shape shows the bottom layer in the gaps, never black
      TOP    = art3/plate.webp: the room with the frame's cutout (see-through where the screen is) */
   underlay:{src:'art3/screen-under.webp?v=1',x:569.8,y:283.3,w:467.8,h:310.2},
-  reel:{x:577.3,y:290.8,w:452.8,h:295.2,shape:'rect',fit:'contain',bg:'transparent'},   /* = the transparent frame interior of plate.webp */
+  reel:{x:577.3,y:290.8,w:452.8,h:295.2,shape:'rect',fit:'contain',bg:'transparent',blur:true,inner:.86},   /* = the transparent frame interior of plate.webp */
   reelSilent:true,   /* the reel has no audio track, so no sound button */
   reelBehind:true,   /* the video plays UNDER the room image, visible through its transparent frame */
   hint:'Click any object &middot; or press 1-5',

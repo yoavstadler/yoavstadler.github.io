@@ -118,6 +118,11 @@
     vid.addEventListener('loadeddata',function(){reel.classList.add('live')});
     vid.addEventListener('error',function(){reel.classList.remove('live')});
     reel.insertBefore(vid,reel.firstChild);
+    /* R.blur = a blurred, darkened copy of the reel fills the frame behind it; R.inner (0-1) = the sharp video's width inside the frame (desktop only) */
+    if(R.blur){var bv=vid.cloneNode();bv.className='pf-blur';bv.muted=true;bv.setAttribute('aria-hidden','true');bv.removeAttribute('poster');bv.poster=vid.poster;reel.insertBefore(bv,reel.firstChild);reel.classList.add('blurfill');
+      var bp=bv.play();if(bp&&bp.catch)bp.catch(function(){});
+      vid.addEventListener('timeupdate',function(){if(Math.abs(bv.currentTime-vid.currentTime)>.25)bv.currentTime=vid.currentTime});
+      if(R.inner)reel.style.setProperty('--inner',R.inner)}
     var snd=h('button','pf-snd','<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg>');
     snd.type='button';snd.setAttribute('aria-label','Toggle sound');
     snd.onclick=function(e){e.stopPropagation();vid.muted=!vid.muted;snd.classList.toggle('unmuted',!vid.muted)};

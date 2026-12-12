@@ -271,7 +271,12 @@ body[data-theme=workshop]{--edge:#150e09;--pbg:#eae1b0;--ink:#2e2015;--ink2:#6a5
 .pf-reel.rect{box-shadow:0 0 0 1px #0b0d12}
 .pf-reel.rect:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 22px 7px rgba(6,8,12,.72)}
 .pf-reel.rect .pf-snd{z-index:3}
-.pf-reel.layered:after{display:none}   /* with an underlay (bottom layer) the inner shadow would darken that art in the gaps */
+.pf-reel.layered:after{display:none}
+.pf-reel video.pf-blur{display:none}
+@media (min-width:761px){
+  .pf-reel.blurfill video.pf-blur{display:block;inset:-15%;width:130%;height:130%;object-fit:cover;filter:blur(12px) brightness(.55) saturate(1.15)}
+  .pf-reel.blurfill video:not(.pf-blur){inset:auto;left:calc((1 - var(--inner,1))*50%);top:50%;width:calc(var(--inner,1)*100%);height:auto;aspect-ratio:16/9;transform:translateY(-50%);object-fit:cover;box-shadow:0 0 18px 4px rgba(0,0,0,.45)}
+}   /* with an underlay (bottom layer) the inner shadow would darken that art in the gaps */
 .hot.cut,.hot.cut:hover,.hot.cut:focus-visible,.hot.cut.on,.hot.cut.peek,.pf-stage.spot .hot.cut:not(.on){filter:none}
 .hot.cut .ring{opacity:0;transition:opacity .16s ease-out}
 .hot.cut:hover .ring,.hot.cut:focus-visible .ring,.hot.cut.on .ring,.hot.cut.peek .ring{opacity:1}
