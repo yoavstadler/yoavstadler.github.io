@@ -6,7 +6,7 @@
    To swap art: replace the WebP files in art3/ (same canvas position) and adjust the numbers here. */
 PF.init({
   theme:'workshop',
-  reel:{x:577.3,y:290.8,w:452.8,h:295.2,shape:'rect',fit:'contain',bg:'#2b3036 url(art3/reel-bg.webp) center/100% 100% no-repeat'},   /* = the transparent frame interior of plate.webp. The frame (about 1.53:1) is narrower than the 16:9 reel: the whole video shows, and the thin gaps above and below show the frame's original painted dark interior (art3/reel-bg.webp, cut at this exact spot from Yoav's master landing-page image (2752x1536, scaled to plate size)) */
+  reel:{x:577.3,y:310.9,w:452.8,h:254.6,shape:'rect'},   /* = the transparent 16:9 window in plate.webp (Dec 12: the frame's cutout was narrowed to the reel's 16:9 shape and the strips above and below painted with the screen background from Yoav's master image) */
   reelSilent:true,   /* the reel has no audio track, so no sound button */
   reelBehind:true,   /* the video plays UNDER the room image, visible through its transparent frame */
   hint:'Click any object &middot; or press 1-5',
@@ -35,7 +35,7 @@ PF.init({
 
     /* 1 - the room (transparent frame interior: the highlight reel plays behind it) */
     var bg=el('image',{x:OX,y:0,width:1024*K,height:900,preserveAspectRatio:'none','pointer-events':'none'},svg);
-    bg.setAttribute('href','art3/plate.webp?v=62');
+    bg.setAttribute('href','art3/plate.webp?v=91');
 
     /* 2 - cut-out objects as clickable layers */
     function object(key,name,hit,label){
