@@ -1004,3 +1004,6 @@ body[data-theme=workshop] .pf-btn{letter-spacing:.02em}
 .pf-team{display:flex;flex-wrap:wrap;gap:4px 18px}
 .pf-team span{white-space:nowrap}
 .pf-team small{font-weight:400;font-size:12.5px;color:var(--ink2)}
+/* v81: Fondamento sits low in its line box; lift button/tab labels to the optical center of the plank */
+body[data-theme=workshop] .pf-btn{line-height:14px}
+body[data-theme=workshop] .pf-tab{padding-bottom:3px}
