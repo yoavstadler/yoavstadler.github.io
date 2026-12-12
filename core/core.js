@@ -106,14 +106,14 @@
     reel.style.left=(R.x/16)+'%';reel.style.top=(R.y/9)+'%';reel.style.width=(R.w/16)+'%';reel.style.height=(R.h/9)+'%';
     if(R.tf){reel.style.transform=R.tf}
     if(R.r){reel.style.borderRadius=R.r}
-    /* R.fit = CSS object-fit for the video; R.squeeze = narrow the 16:9 video by this factor (e.g. 1.08) so a narrower frame crops less, without bars (desktop only: on phones the reel is 16:9 anyway); R.pos = which part stays in view when it does crop (CSS object-position); cfg.reelSilent = the reel has no sound, so no sound button */
+    /* R.fit = CSS object-fit for the video; R.bgfill = keep the placeholder's dark background (without its text) behind the video, so a frame of another shape shows it in the gaps instead of black; R.pos = which part stays in view when it does crop (CSS object-position); cfg.reelSilent = the reel has no sound, so no sound button */
     reel.innerHTML='<div class="pf-ph"><div><strong>Highlight reel</strong><small>drop your video in assets/reel.mp4</small></div></div>';
     var vid=document.createElement('video');
     vid.muted=true;vid.defaultMuted=true;vid.loop=true;vid.autoplay=true;vid.playsInline=true;vid.preload='auto';vid.setAttribute('playsinline','');vid.setAttribute('muted','');
     vid.poster=cfg.reelPoster||'assets/reel-poster.jpg';
     vid.src=cfg.reelSrc||'assets/reel.mp4';
     if(R.fit){vid.style.objectFit=R.fit}
-    if(R.squeeze){var sw=(16/9/R.squeeze)/(R.w/R.h)*100;if(sw>100){reel.classList.add('sq');reel.style.setProperty('--sqw',sw.toFixed(2)+'%');reel.style.setProperty('--sql',((100-sw)/2).toFixed(2)+'%')}}
+    if(R.bgfill){reel.classList.add('bgfill')}
     if(R.pos){vid.style.objectPosition=R.pos}
     vid.addEventListener('loadeddata',function(){reel.classList.add('live')});
     vid.addEventListener('error',function(){reel.classList.remove('live')});
