@@ -200,19 +200,20 @@
       '<div><h4>Equipment</h4><div class="pf-chips"><span>Unity</span><span>C#</span><span>MonoGame</span><span>Blender</span><span>Substance Painter</span><span>Photoshop</span></div></div></div>'+
       '</div>'}},
     {id:'life',name:'Off the Clock',tag:'Side quests',render:function(){
-      /* Sections of text + photos. Text is still PLACEHOLDER until Yoav sends his.
+      /* Sections of text + photos (Yoav's own text, v1 with light edits).
          Photos: [file in assets/life/, caption, width/height ratio]. Shown uncropped at their real ratio.
          lay: 'right' = photos right of text, 'left' = photos left of text, 'wide' = photo row under the text. */
       var S=[
-        {lay:'right',text:['[Placeholder] A short line about who I am when I\'m not designing games.','[Placeholder] Football, Barça, match nights.'],photos:[['assets/life/barca.jpg','Barça match night',4/3]]},
-        {lay:'left',text:['[Placeholder] Game events and talking shop with people from the industry.'],photos:[['assets/life/game-event.jpg','At a game industry event',933/1400]]},
-        {lay:'right',text:['[Placeholder] Friends, traditions and the people I spend my time with.'],photos:[['assets/life/hanukkah.jpg','Hanukkah with friends',3/4],['assets/life/road-trip.jpg','Road trip crew',4/3]]},
-        {lay:'left',text:['[Placeholder] Food, places I\'ve been, things I like to try.'],photos:[['assets/life/hotpot.jpg','Hotpot night',16/9]]},
-        {lay:'wide',text:['[Placeholder] Nights out and the stories that come with them.'],photos:[['assets/life/night-out.jpg','Night out',4/3],['assets/life/blur.jpg','A night to remember, blurry',4/3]]}];
+        {lay:'wide',text:['When I\'m not slaying monsters (work assignments), in order to be the very best (see what I did there?), I tend to do my favorite things, in no particular order:']},
+        {lay:'right',text:['<b>Going on adventures with my party.</b> Whether it\'s a bar, a joint monster-slaying session, a random meetup, coffee or a gathering of the Adventurers Guild (any gaming convention), I\'m always happy to spend time with my party and make memories together.'],photos:[['assets/life/game-event.jpg','At a game industry event',933/1400],['assets/life/road-trip.jpg','Road trip crew',4/3]]},
+        {lay:'wide',photos:[['assets/life/hanukkah.jpg','Hanukkah with friends',3/4],['assets/life/night-out.jpg','Night out',4/3],['assets/life/blur.jpg','A night to remember, blurry',4/3]]},
+        {lay:'left',text:['<b>As a self-proclaimed paladin,</b> it\'s important to keep not only a strong mind, but a strong body. So I\'ve thrown myself into a wide range of sports: football (an FCB fan since I was 4), tennis (almost 12 years), the gym (as much as I can, even though I\'m not a fan) and my latest love - volleyball, where I played setter at a national level back home (inspired by my boy Oikawa).'],photos:[['assets/life/barca.jpg','Barça match night',4/3]]},
+        {lay:'wide',text:['<b>When I\'m not swamped with quests,</b> I immerse myself in the stories of other adventurers by playing RPGs (I\'m a sucker for them). Some of my favorite titles are Baldur\'s Gate 3, Clair Obscur: Expedition 33 and MapleStory. Those, and many other stories, shaped how I see games and resolved me to walk this path: to create games that inspire and connect other people, like those games did for me.']},
+        {lay:'right',text:['<b>Since I was a young padawan,</b> I\'ve truly enjoyed eating (good food), and along the way I discovered my love for cooking. So before swearing the oath to become a paladin, I tried my hand at being a chef at my local pub. I learned that cooking at home and cooking at a pub are very different beasts, but my love for food remains, and I cook for my friends often - BBQ and protein ice cream are my specialties.'],photos:[['assets/life/hotpot.jpg','Hotpot night',16/9]]}];
       function pics(ps){return '<div class="pf-lrow">'+ps.map(function(x){return '<figure style="flex:'+x[2].toFixed(3)+' 1 0"><img src="'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy" style="aspect-ratio:'+x[2].toFixed(4)+'">'+(x[1]?'<figcaption>'+esc(x[1])+'</figcaption>':'')+'</figure>'}).join('')+'</div>'}
       return '<div class="pf-life2">'+S.map(function(s,k){
-        var t='<div class="pf-ltxt">'+s.text.map(function(p,n){return '<p'+(k===0&&n===0?' class="lead"':'')+'>'+p+'</p>'}).join('')+'</div>';
-        return '<section class="pf-lsec pf-l-'+s.lay+'">'+(s.lay==='left'?pics(s.photos)+t:t+pics(s.photos))+'</section>'}).join('')+'</div>'}},
+        var t=s.text?'<div class="pf-ltxt">'+s.text.map(function(p,n){return '<p'+(k===0&&n===0?' class="lead"':'')+'>'+p+'</p>'}).join('')+'</div>':'',ph=s.photos?pics(s.photos):'';
+        return '<section class="pf-lsec pf-l-'+s.lay+'">'+(s.lay==='left'?ph+t:t+ph)+'</section>'}).join('')+'</div>'}},
     {id:'journey',name:'Experience',tag:'Quest log',render:function(){
       return badges(['AppCentral','Mar 2023 - Jul 2024'])+'<h3>Product Manager &amp; Game Designer</h3>'+
       '<p>That philosophy started taking shape at AppCentral:</p>'+
