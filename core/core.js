@@ -119,7 +119,8 @@
     vid.addEventListener('error',function(){reel.classList.remove('live')});
     reel.insertBefore(vid,reel.firstChild);
     /* R.blur = a blurred, darkened copy of the reel fills the frame behind it; R.inner (0-1) = the sharp video's width inside the frame (desktop only) */
-    if(R.blur){var bv=vid.cloneNode();bv.className='pf-blur';bv.muted=true;bv.setAttribute('aria-hidden','true');bv.removeAttribute('poster');bv.poster=vid.poster;reel.insertBefore(bv,reel.firstChild);reel.classList.add('blurfill');
+    var bv=null;
+    if(R.blur){bv=vid.cloneNode();bv.className='pf-blur';bv.muted=true;bv.setAttribute('aria-hidden','true');bv.removeAttribute('poster');bv.poster=vid.poster;reel.insertBefore(bv,reel.firstChild);reel.classList.add('blurfill');
       var bp=bv.play();if(bp&&bp.catch)bp.catch(function(){});
       vid.addEventListener('timeupdate',function(){if(Math.abs(bv.currentTime-vid.currentTime)>.25)bv.currentTime=vid.currentTime});
       if(R.inner)reel.style.setProperty('--inner',R.inner)}
@@ -305,7 +306,7 @@
       if(!D[sec])return;
       if(!cur||cur.sec!==sec){
         lastFocus=document.activeElement;frame(sec);cur={sec:sec};
-        over.classList.add('open');vid.pause();hideTip();
+        over.classList.add('open');vid.pause();if(bv)bv.pause();hideTip();
         Object.keys(hots).forEach(function(k){hots[k].classList.toggle('peek',k===sec)});
       }
       select(sec,id);
@@ -314,7 +315,7 @@
     function close(){
       if(!cur)return;cur=null;over.classList.remove('open');over.innerHTML='';
       Object.keys(hots).forEach(function(k){hots[k].classList.remove('peek')});
-      var p=vid.play();if(p&&p.catch)p.catch(function(){});
+      [vid,bv].forEach(function(v){var p=v&&v.play();if(p&&p.catch)p.catch(function(){})});
       if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true});if(!kbd&&lastFocus.blur)lastFocus.blur()}catch(e){}
       spotOff();hideTip();
     }

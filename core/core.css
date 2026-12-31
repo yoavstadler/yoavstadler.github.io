@@ -1019,3 +1019,5 @@ body[data-theme=workshop] .pf-btn{letter-spacing:.02em}
 /* v81: Fondamento sits low in its line box; lift button/tab labels to the optical center of the plank */
 body[data-theme=workshop] .pf-btn{line-height:14px}
 body[data-theme=workshop] .pf-tab{padding-bottom:3px}
+/* v84: no full-screen white flash. Chrome on Windows can hand a playing video to a separate hardware layer (MPO), which on some PCs makes the whole window flash. It only does that for videos that are perfectly straight, so every player is turned by an invisible 0.01 degree and stays part of the normal page. Do not remove. */
+.pf-reel video,.pf-loop,.pf-video video,.pf-video iframe{rotate:.01deg}
