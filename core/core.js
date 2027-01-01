@@ -92,10 +92,13 @@
     function spotOn(k){stage.classList.add('spot');Object.keys(hots).forEach(function(j){hots[j].classList.toggle('on',j===k)})}
     function spotOff(){stage.classList.remove('spot');Object.keys(hots).forEach(function(j){hots[j].classList.remove('on')})}
     /* the tooltip follows the pointer, a little below and to the right of it; it flips sideways/upwards near the screen edges */
-    function showTip(key,x,y){var f=F[key];tip.innerHTML='<b>'+esc(f.sign||f.name)+'</b>'+esc(f.sub);tip.classList.add('on');moveTip(x,y)}
-    function moveTip(x,y){var w=tip.offsetWidth,hh=tip.offsetHeight,vw=window.innerWidth,vh=window.innerHeight,tx=x+22,ty=y+26;
+    function showTip(key,x,y){var f=F[key];tip.innerHTML='<b>'+esc(f.sign||f.name)+'</b>'+esc(f.sub);tipSize();tip.classList.add('on');moveTip(x,y)}
+    /* moved with transform on its own graphics layer and with its size measured only when the text changes: following the mouse never makes the page lay itself out again (that lagged and jittered over the playing video) */
+    var tipW=0,tipH=0;
+    function tipSize(){tipW=tip.offsetWidth;tipH=tip.offsetHeight}
+    function moveTip(x,y){var w=tipW,hh=tipH,vw=window.innerWidth,vh=window.innerHeight,tx=x+22,ty=y+26;
       if(tx+w>vw-8)tx=x-22-w;if(ty+hh>vh-8)ty=y-18-hh;
-      tip.style.left=Math.max(8,tx)+'px';tip.style.top=Math.max(8,ty)+'px'}
+      tip.style.transform='translate3d('+Math.round(Math.max(8,tx))+'px,'+Math.round(Math.max(8,ty))+'px,0)'}
     function hideTip(){tip.classList.remove('on')}
 
     cfg.draw(svg,P);
@@ -134,18 +137,20 @@
     /* cfg.reelMap = [[second, 'section/item'], ...]: clicking the reel opens the project that is on screen at that moment; the tooltip names it.
        cfg.reelSpill = seconds the previous project stays clickable after a cut, so a click that comes a moment late still opens what the visitor was reacting to */
     if(cfg.reelMap){
-      var reelOver=false,tipFor='',looped=false,lastT=0,M=cfg.reelMap,spill=cfg.reelSpill||0;
+      var reelOver=false,ticking=false,tipX=0,tipY=0,tipFor='',looped=false,lastT=0,M=cfg.reelMap,spill=cfg.reelSpill||0;
       vid.addEventListener('timeupdate',function(){if(vid.currentTime<lastT-1)looped=true;lastT=vid.currentTime});   /* after the video restarts, its last project spills over into the first moment too */
       var reelAt=function(){var t=vid.currentTime+.01-spill,to=M[0][1];if(t<0&&(looped||vid.currentTime<lastT-1))return M[M.length-1][1];M.forEach(function(m){if(t>=m[0])to=m[1]});return to};
       var reelTip=function(){var to=reelAt();if(to===tipFor)return;tipFor=to;
         var k=to.split('/'),it=D[k[0]].items.filter(function(x){return x.id===k[1]})[0];
-        tip.innerHTML='<b>'+esc(it?it.name:F[k[0]].name)+'</b>Click to open in '+esc(F[k[0]].name);tip.classList.add('on')};
-      var reelTipOn=function(x,y){reelOver=true;tipFor='';reelTip();moveTip(x,y)},reelTipOff=function(){if(reelOver){reelOver=false;hideTip()}};
+        tip.innerHTML='<b>'+esc(it?it.name:F[k[0]].name)+'</b>Click to open in '+esc(F[k[0]].name);tipSize();tip.classList.add('on');moveTip(tipX,tipY)};
+      var reelTipOn=function(x,y){reelOver=true;tipFor='';tipX=x;tipY=y;reelTip();reelTick()},reelTipOff=function(){if(reelOver){reelOver=false;hideTip()}};
+      /* while the mouse is on the reel the name is checked on every video frame (timeupdate alone comes up to 1/4 s late) */
+      var reelTick=function(){if(ticking||!vid.requestVideoFrameCallback)return;ticking=true;vid.requestVideoFrameCallback(function(){ticking=false;if(reelOver){reelTip();reelTick()}})};
       reel.classList.add('go');reel.tabIndex=0;reel.setAttribute('role','button');reel.setAttribute('aria-label','Highlight reel - open the project on screen');
       reel.addEventListener('click',function(){var to=reelAt();reelTipOff();setHash(to)});
       reel.addEventListener('keydown',function(e){if(e.target===reel&&(e.key==='Enter'||e.key===' ')){e.preventDefault();reel.click()}});
       reel.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')reelTipOn(e.clientX,e.clientY)});
-      reel.addEventListener('pointermove',function(e){if(reelOver)moveTip(e.clientX,e.clientY)});
+      reel.addEventListener('pointermove',function(e){if(reelOver){tipX=e.clientX;tipY=e.clientY;moveTip(tipX,tipY)}});
       reel.addEventListener('pointerleave',reelTipOff);
       reel.addEventListener('focus',function(){if(!kbd)return;var r=reel.getBoundingClientRect();reelTipOn(r.left+r.width/2,r.top+r.height/2)});
       reel.addEventListener('blur',reelTipOff);
