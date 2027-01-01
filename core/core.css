@@ -506,7 +506,7 @@ body[data-theme=workshop] .pf-btn{transition:transform .12s}
 .pf-mi{box-sizing:border-box;width:36px;height:36px;max-width:none;padding:4px;margin:-6px 0;border-radius:50%;object-fit:contain;
  background:radial-gradient(circle at 40% 35%,#f7ecc9 0%,#e9d6a0 62%,#d3b676 100%);border:1.5px solid #b8914a;box-shadow:0 1px 3px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.35)}
 
-.pf-tip,body[data-theme=workshop] .pf-tip{transform:none}
+.pf-tip,body[data-theme=workshop] .pf-tip{left:0;top:0;width:max-content;transform:none;will-change:transform}
 /* v21: one hover language everywhere - the ornate gold frame. Green buttons use btn-hot, parchment ones (inactive tabs, outline buttons, copy link) use the same frame on parchment (chip-hot). */
 body[data-theme=workshop] .pf-tab:not(.on):hover,body[data-theme=workshop] .pf-tab:not(.on):focus-visible,
 body[data-theme=workshop] .pf-btn.ghost:hover,body[data-theme=workshop] .pf-btn.ghost:focus-visible,
