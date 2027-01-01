@@ -12,6 +12,13 @@ PF.init({
      TOP    = art3/plate.webp: the room with the frame's cutout (see-through where the screen is) */
   underlay:{src:'art3/screen-under.webp?v=1',x:569.8,y:283.3,w:467.8,h:310.2},
   reel:{x:562.9,y:278.3,w:481.6,h:320.2,shape:'rect',fit:'contain',bg:'transparent',blur:true,inner:.8837},   /* covers the whole see-through frame interior of plate.webp; inner keeps the sharp video at its old size */
+  /* what the reel shows and when: [second it starts, place it opens]. Each entry lasts until the next one starts. When the video is re-cut, update the times here. */
+  reelMap:[
+    [0,'games/bumping'],[9.63,'games/bigred'],[17.33,'games/warped'],[27,'games/clockout'],[36.6,'games/worldly'],
+    [46.26,'docs/hollow'],[50.6,'docs/log'],[53.96,'docs/hades'],[54.93,'docs/bg3'],
+    [55.9,'art/robuddy']
+  ],
+  reelSpill:.2,   /* seconds a project stays clickable after the video has cut to the next one (time to react) */
   reelSilent:true,   /* the reel has no audio track, so no sound button */
   reelBehind:true,   /* the video plays UNDER the room image, visible through its transparent frame */
   hint:'Click any object &middot; or press 1-5',

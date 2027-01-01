@@ -131,6 +131,26 @@
     /* cfg.underlay = the BOTTOM layer {src,x,y,w,h} (same units as reel): a picture behind the video, so whatever shape the video has, the gaps show art, not black. Layers: underlay (bottom) - reel video (middle) - room art with its cutout (top) */
     if(cfg.underlay){var U=cfg.underlay,un=h('div','pf-under');un.style.left=(U.x/16)+'%';un.style.top=(U.y/9)+'%';un.style.width=(U.w/16)+'%';un.style.height=(U.h/9)+'%';un.style.backgroundImage='url('+U.src+')';stage.appendChild(un);reel.classList.add('layered')}
     stage.appendChild(reel);
+    /* cfg.reelMap = [[second, 'section/item'], ...]: clicking the reel opens the project that is on screen at that moment; the tooltip names it.
+       cfg.reelSpill = seconds the previous project stays clickable after a cut, so a click that comes a moment late still opens what the visitor was reacting to */
+    if(cfg.reelMap){
+      var reelOver=false,tipFor='',looped=false,lastT=0,M=cfg.reelMap,spill=cfg.reelSpill||0;
+      vid.addEventListener('timeupdate',function(){if(vid.currentTime<lastT-1)looped=true;lastT=vid.currentTime});   /* after the video restarts, its last project spills over into the first moment too */
+      var reelAt=function(){var t=vid.currentTime+.01-spill,to=M[0][1];if(t<0&&(looped||vid.currentTime<lastT-1))return M[M.length-1][1];M.forEach(function(m){if(t>=m[0])to=m[1]});return to};
+      var reelTip=function(){var to=reelAt();if(to===tipFor)return;tipFor=to;
+        var k=to.split('/'),it=D[k[0]].items.filter(function(x){return x.id===k[1]})[0];
+        tip.innerHTML='<b>'+esc(it?it.name:F[k[0]].name)+'</b>Click to open in '+esc(F[k[0]].name);tip.classList.add('on')};
+      var reelTipOn=function(x,y){reelOver=true;tipFor='';reelTip();moveTip(x,y)},reelTipOff=function(){if(reelOver){reelOver=false;hideTip()}};
+      reel.classList.add('go');reel.tabIndex=0;reel.setAttribute('role','button');reel.setAttribute('aria-label','Highlight reel - open the project on screen');
+      reel.addEventListener('click',function(){var to=reelAt();reelTipOff();setHash(to)});
+      reel.addEventListener('keydown',function(e){if(e.target===reel&&(e.key==='Enter'||e.key===' ')){e.preventDefault();reel.click()}});
+      reel.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')reelTipOn(e.clientX,e.clientY)});
+      reel.addEventListener('pointermove',function(e){if(reelOver)moveTip(e.clientX,e.clientY)});
+      reel.addEventListener('pointerleave',reelTipOff);
+      reel.addEventListener('focus',function(){if(!kbd)return;var r=reel.getBoundingClientRect();reelTipOn(r.left+r.width/2,r.top+r.height/2)});
+      reel.addEventListener('blur',reelTipOff);
+      vid.addEventListener('timeupdate',function(){if(reelOver)reelTip()});
+    }
     var pp=vid.play();if(pp&&pp.catch)pp.catch(function(){});
 
     /* quick menu + hint */
@@ -230,7 +250,8 @@
       eqItems(body);showInit(body);
       cur.item=it.id;
       var t=(!gc&&id&&id!==key)?body.querySelector('[data-id="'+it.id+'"]'):null,jn=body.querySelector('.pf-jump');
-      var th=t&&jn?(t.querySelector('h3,.pf-ttl')||t):t;var to=th?Math.max(0,th.getBoundingClientRect().top-body.getBoundingClientRect().top+body.scrollTop-(jn?jn.offsetHeight+12:4)):0;
+      var zoom=body.getBoundingClientRect().height/body.offsetHeight||1;   /* the panel grows a little while it opens: measure at its real size, or a far-down project lands too low */
+      var th=t&&jn?(t.querySelector('h3,.pf-ttl')||t):t;var to=th?Math.max(0,(th.getBoundingClientRect().top-body.getBoundingClientRect().top)/zoom+body.scrollTop-(jn?jn.offsetHeight+12:4)):0;
       if(jn&&body._glide&&!(motion&&motion.matches))glide(body,to);else body.scrollTop=to;
       body._glide=0;
       if(jn){var spy=function(){var top=body.getBoundingClientRect().top+jn.offsetHeight+40,on=null;
